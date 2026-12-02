@@ -134,55 +134,17 @@ function scrollToId(id: string) {
 // SOCIAL PROOF DATA
 // ─────────────────────────────────────────
 
-const FOUNDERS = [
-  { initials: "TO", name: "Temi O.", flag: "🇳🇬", bg: "bg-violet-400" },
-  { initials: "CK", name: "Chidi K.", flag: "🇳🇬", bg: "bg-purple-500" },
-  { initials: "AN", name: "Amara N.", flag: "🇰🇪", bg: "bg-indigo-400" },
-  { initials: "SB", name: "Sade B.", flag: "🇬🇭", bg: "bg-fuchsia-400" },
-  { initials: "EJ", name: "Emeka J.", flag: "🇳🇬", bg: "bg-violet-500" },
-];
-const FOUNDER_COUNT = "900+";
-
 // ─────────────────────────────────────────
 // SOCIAL PROOF ROW — used on desktop panel & mobile
 // ─────────────────────────────────────────
 
 function SocialProofRow({ variant = "dark" }: { variant?: "dark" | "light" }) {
-  const isDark = variant === "dark";
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex -space-x-2.5">
-        {FOUNDERS.map((f, i) => (
-          <div
-            key={i}
-            title={`${f.flag} ${f.name}`}
-            className={cx(
-              "inline-flex h-9 w-9 items-center justify-center rounded-full border-2 text-[11px] font-bold",
-              f.bg,
-              isDark ? "border-[#4c1d95] text-white" : "border-white text-white",
-              "shadow-sm"
-            )}
-          >
-            {f.initials}
-          </div>
-        ))}
-      </div>
-      <div className={cx("text-sm leading-tight", isDark ? "text-white/70" : "text-app-muted")}>
-        <span className={cx("font-bold", isDark ? "text-white" : "text-app-ink")}>{FOUNDER_COUNT}</span> founders joined
-        <div className="mt-0.5 flex flex-wrap gap-x-1.5 gap-y-0.5">
-          {FOUNDERS.slice(0, 3).map((f, i) => (
-            <span key={i} className="text-[11px]">{f.flag} {f.name.split(" ")[0]}</span>
-          ))}
-          <span className="text-[11px]">& more</span>
-        </div>
-      </div>
+    <div className={cx("text-sm", variant === "dark" ? "text-white/70" : "text-app-muted")}>
+      Free guided seller pilot · Contact hello@proova.app
     </div>
   );
 }
-
-// ─────────────────────────────────────────
-// UI ATOMS
-// ─────────────────────────────────────────
 
 function PrimaryButton({ children, onClick, disabled, type = "button", className }: { children: React.ReactNode; onClick?: () => void; disabled?: boolean; type?: "button" | "submit"; className?: string }) {
   return (

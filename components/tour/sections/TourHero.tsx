@@ -207,7 +207,7 @@ export function TourHero() {
             </div>
 
             <div className="mt-5 flex flex-wrap gap-2">
-              {["Shopify", "Paystack", "Stripe"].map((x) => (
+              {["Tracked links", "CSV import", "Paystack test"].map((x) => (
                 <span
                   key={x}
                   className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-semibold"

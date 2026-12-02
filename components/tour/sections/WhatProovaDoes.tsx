@@ -10,7 +10,7 @@ export function WhatProovaDoes() {
         <div className="rounded-[32px] border border-app-border bg-white p-6 shadow-soft">
           <div className="flex flex-wrap items-center gap-2">
             <Chip tone="solid">Online</Chip>
-            <Chip>Shopify • Stripe • Paystack</Chip>
+            <Chip>Tracking links • CSV reconciliation</Chip>
           </div>
 
           <div className="mt-4 text-lg font-semibold tracking-tight text-app-ink">
