@@ -288,7 +288,7 @@ function DesktopLeftColumn({ tier }: { tier: Tier | null }) {
   const features = [
     {
       title: "Attribution that actually works",
-      desc: "See exactly which influencer, ad, or campaign drove each sale.",
+      desc: "Match payments carrying a tracking reference to the associated campaign or creator.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
@@ -297,7 +297,7 @@ function DesktopLeftColumn({ tier }: { tier: Tier | null }) {
     },
     {
       title: "Built for African commerce",
-      desc: "Handles transfers, mixed payments, and WhatsApp orders seamlessly.",
+      desc: "Test WhatsApp references and statement imports with guided setup.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
