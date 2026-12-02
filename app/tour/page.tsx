@@ -184,8 +184,8 @@ export default function TourPage() {
             <Section
               icon={FiClock}
               eyebrow="Product status"
-              title="What’s live now vs what’s included at launch."
-              desc="Live today: revenue proof + reconciliation. Included at launch: bank linking, chargebacks, and serious attribution controls."
+              title="Pilot scope and future development."
+              desc="The guided pilot covers tracked links and reference-based reconciliation. Future integrations depend on pilot results."
               tone="tinted"
             >
               <IntegrationsAndStatus />

@@ -20,7 +20,7 @@
  * 3. DMARC → TXT _dmarc.proova.app "v=DMARC1; p=quarantine; rua=mailto:hello@proova.app"
  */
 
-import { resend } from "@/lib/resend";
+import { getResend } from "@/lib/resend";
 
 type NotifyWaitlistInput = {
   name: string;
@@ -65,6 +65,7 @@ export async function notifyWaitlistSignup(input: NotifyWaitlistInput) {
 
   // 1. Internal
   const internalSubject = isFounder ? `🚀 New Founder signup: ${input.name}` : `📋 New waitlist signup: ${input.name}`;
+  const resend = getResend();
   const internalResult = await resend.emails.send({
     from, to: [notifyTo], subject: internalSubject,
     html: buildInternalHtml(input, isFounder),

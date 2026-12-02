@@ -12,7 +12,7 @@ export function TrustSection() {
       icon={FiShield}
       eyebrow="Trust"
       title="Security, privacy, and compliance"
-      desc="Before launch, we’re building bank linking and stronger attribution controls — and we’re keeping data handling clear and minimal."
+      desc="The pilot uses tracked links and statement uploads. We explain which data is required and how it is used."
       tone="tinted"
     >
       <div className="grid gap-3 md:grid-cols-3">

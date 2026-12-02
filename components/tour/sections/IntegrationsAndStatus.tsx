@@ -6,9 +6,7 @@ import { Reveal, BrownSurface, DividerLine, Chip } from "../tour-ui";
 
 export function IntegrationsAndStatus() {
   const live = [
-    "Shopify integration (orders + checkout metadata)",
-    "Stripe integration (payments + refunds)",
-    "Paystack integration",
+    "Paystack test integration (requires merchant setup)",
     "Server-side click capture before redirect",
     "Influencer tracking links + reference codes",
     "Event feed (click proof)",
@@ -41,11 +39,11 @@ export function IntegrationsAndStatus() {
         <div className="rounded-[32px] border border-app-border bg-white p-6 shadow-soft h-full">
           <div className="flex items-center gap-2">
             <FiCheckCircle className="h-4 w-4 text-app-ink" />
-            <div className="text-sm font-semibold text-app-ink">Live today</div>
+            <div className="text-sm font-semibold text-app-ink">Pilot functionality</div>
           </div>
 
           <p className="mt-2 text-sm leading-6 text-app-muted">
-            The revenue-proof loop is live — designed for online + off-site flows.
+            The guided pilot tests tracked links and reference-based payment reconciliation.
           </p>
 
           <div className="mt-5 space-y-2 text-sm text-app-muted">
@@ -65,14 +63,14 @@ export function IntegrationsAndStatus() {
             <div className="flex items-center gap-2">
               <FiClock className="h-4 w-4" style={{ color: "rgba(255,255,255,0.92)" }} />
               <div className="text-sm font-semibold" style={{ color: "rgba(255,255,255,0.92)" }}>
-                Included at launch
+                Under consideration
               </div>
             </div>
-            <Chip tone="solid">Waitlist builds this</Chip>
+            <Chip tone="solid">Future development</Chip>
           </div>
 
           <p className="mt-2 text-sm leading-6" style={{ color: "rgba(255,255,255,0.78)" }}>
-            These ship before we go live — the features serious merchants expect.
+            These features depend on pilot results and have no committed release date.
           </p>
 
           <DividerLine />

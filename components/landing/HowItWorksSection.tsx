@@ -13,7 +13,7 @@ const STEPS = [
   {
     meta: "Step 02",
     title: "Every click is recorded instantly",
-    desc: "When someone clicks your link, Proova logs it on our servers before redirecting them — so clicks cannot be faked, lost, or quietly blocked. You get a reliable record every time.",
+    desc: "When someone clicks your link, Proova logs it on our servers before redirecting them — preserving a reference for payment matching. A recorded click shows a visit to the link.",
   },
   {
     meta: "Step 03",

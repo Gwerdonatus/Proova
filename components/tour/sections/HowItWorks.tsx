@@ -160,9 +160,9 @@ export function HowItWorks() {
           </div>
 
           <div className="mt-5 flex flex-wrap gap-2">
-            <Chip>Shopify</Chip>
+            <Chip>Tracked links</Chip>
             <Chip>Paystack</Chip>
-            <Chip>Stripe</Chip>
+            <Chip>CSV import</Chip>
           </div>
         </div>
       </Reveal>

@@ -134,55 +134,17 @@ function scrollToId(id: string) {
 // SOCIAL PROOF DATA
 // ─────────────────────────────────────────
 
-const FOUNDERS = [
-  { initials: "TO", name: "Temi O.", flag: "🇳🇬", bg: "bg-violet-400" },
-  { initials: "CK", name: "Chidi K.", flag: "🇳🇬", bg: "bg-purple-500" },
-  { initials: "AN", name: "Amara N.", flag: "🇰🇪", bg: "bg-indigo-400" },
-  { initials: "SB", name: "Sade B.", flag: "🇬🇭", bg: "bg-fuchsia-400" },
-  { initials: "EJ", name: "Emeka J.", flag: "🇳🇬", bg: "bg-violet-500" },
-];
-const FOUNDER_COUNT = "900+";
-
 // ─────────────────────────────────────────
 // SOCIAL PROOF ROW — used on desktop panel & mobile
 // ─────────────────────────────────────────
 
 function SocialProofRow({ variant = "dark" }: { variant?: "dark" | "light" }) {
-  const isDark = variant === "dark";
   return (
-    <div className="flex items-center gap-3">
-      <div className="flex -space-x-2.5">
-        {FOUNDERS.map((f, i) => (
-          <div
-            key={i}
-            title={`${f.flag} ${f.name}`}
-            className={cx(
-              "inline-flex h-9 w-9 items-center justify-center rounded-full border-2 text-[11px] font-bold",
-              f.bg,
-              isDark ? "border-[#4c1d95] text-white" : "border-white text-white",
-              "shadow-sm"
-            )}
-          >
-            {f.initials}
-          </div>
-        ))}
-      </div>
-      <div className={cx("text-sm leading-tight", isDark ? "text-white/70" : "text-app-muted")}>
-        <span className={cx("font-bold", isDark ? "text-white" : "text-app-ink")}>{FOUNDER_COUNT}</span> founders joined
-        <div className="mt-0.5 flex flex-wrap gap-x-1.5 gap-y-0.5">
-          {FOUNDERS.slice(0, 3).map((f, i) => (
-            <span key={i} className="text-[11px]">{f.flag} {f.name.split(" ")[0]}</span>
-          ))}
-          <span className="text-[11px]">& more</span>
-        </div>
-      </div>
+    <div className={cx("text-sm", variant === "dark" ? "text-white/70" : "text-app-muted")}>
+      Free guided seller pilot · Contact hello@proova.app
     </div>
   );
 }
-
-// ─────────────────────────────────────────
-// UI ATOMS
-// ─────────────────────────────────────────
 
 function PrimaryButton({ children, onClick, disabled, type = "button", className }: { children: React.ReactNode; onClick?: () => void; disabled?: boolean; type?: "button" | "submit"; className?: string }) {
   return (
@@ -326,7 +288,7 @@ function DesktopLeftColumn({ tier }: { tier: Tier | null }) {
   const features = [
     {
       title: "Attribution that actually works",
-      desc: "See exactly which influencer, ad, or campaign drove each sale.",
+      desc: "Match payments carrying a tracking reference to the associated campaign or creator.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/>
@@ -335,7 +297,7 @@ function DesktopLeftColumn({ tier }: { tier: Tier | null }) {
     },
     {
       title: "Built for African commerce",
-      desc: "Handles transfers, mixed payments, and WhatsApp orders seamlessly.",
+      desc: "Test WhatsApp references and statement imports with guided setup.",
       icon: (
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
           <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>

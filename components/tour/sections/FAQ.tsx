@@ -14,7 +14,7 @@ export function FAQ() {
     },
     {
       q: "Does it only work for WhatsApp?",
-      a: "No. It works for any off-site flow: Instagram, TikTok, WhatsApp, calls, agents — anywhere a buyer leaves your site and pays later.",
+      a: "The pilot supports tracked links and matching payment references. A sale needs an observable reference connecting it to a click.",
       icon: FiUsers,
       tone: "light" as const,
     },
