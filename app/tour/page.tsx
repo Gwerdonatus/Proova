@@ -501,18 +501,6 @@ export default function TourPage() {
             </div>
           </Reveal>
         </div>
-        <footer className="border-t border-white/10">
-          <div className="mx-auto flex max-w-[1200px] flex-col gap-3 px-5 py-6 text-[12px] text-white/45 sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <span style={{ fontFamily: MONO }}>© {new Date().getFullYear()} PROOVA</span>
-            <nav className="flex flex-wrap gap-x-5 gap-y-2">
-              <Link href="/" className="hover:text-white">Home</Link>
-              <Link href="/pricing" className="hover:text-white">Pricing</Link>
-              <Link href="/trust#privacy-policy" className="hover:text-white">Privacy</Link>
-              <Link href="/trust#terms" className="hover:text-white">Terms</Link>
-              <a href="mailto:hello@proova.app" className="hover:text-white">hello@proova.app</a>
-            </nav>
-          </div>
-        </footer>
       </section>
     </main>
   );
