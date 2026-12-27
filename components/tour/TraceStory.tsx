@@ -345,12 +345,14 @@ export default function TraceStory() {
   const line = useLine(rowRef);
 
   return (
-    <div className="-mx-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] sm:-mx-8 sm:px-8 lg:mx-0 lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
-      <div ref={rowRef} className="relative mx-auto flex w-max snap-x snap-mandatory gap-6 lg:w-full lg:justify-between lg:gap-0">
+    <>
+    {/* Phones and tablets: a sideways row; each phone snaps to the centre with its neighbours peeking in */}
+    <div className="-mx-5 snap-x snap-mandatory overflow-x-auto overscroll-x-contain px-[calc(50vw-120px)] pb-4 [scrollbar-width:none] sm:-mx-8 lg:mx-0 lg:snap-none lg:overflow-visible lg:px-0 [&::-webkit-scrollbar]:hidden">
+      <div ref={rowRef} className="relative mx-auto flex w-max gap-6 lg:w-full lg:justify-between lg:gap-0">
         {STEPS.map((s, i) => {
           const Screen = SCREENS[i];
           return (
-            <figure key={s.t} className="w-[240px] shrink-0 snap-center lg:w-[23%]">
+            <figure key={s.t} className="w-[240px] shrink-0 snap-center snap-always lg:w-[23%]">
               <div className="flex justify-center">
                 <Phone>
                   <Screen />
@@ -402,5 +404,9 @@ export default function TraceStory() {
         ) : null}
       </div>
     </div>
+    <p className="mt-6 text-center text-[11px] uppercase tracking-[0.14em] text-[#8a8a8e] lg:hidden" style={{ fontFamily: MONO }}>
+      Swipe to follow the sale →
+    </p>
+    </>
   );
 }
