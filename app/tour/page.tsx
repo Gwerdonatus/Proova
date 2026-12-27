@@ -16,7 +16,7 @@ const PREVIEW_SRC = "/tour/proova-preview.mp4"; // 14s silent loop, ~300 KB
 const VIDEO_POSTER = "/tour/proova-explainer-poster.jpg";
 
 const SANS =
-  '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", var(--font-inter), Inter, Helvetica, Arial, sans-serif';
+  '-apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", "Helvetica Neue", var(--font-sans), Helvetica, Arial, sans-serif';
 const MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
 
 function cx(...c: Array<string | false | null | undefined>) {

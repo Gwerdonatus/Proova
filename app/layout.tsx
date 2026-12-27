@@ -1,12 +1,21 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 
-const inter = Inter({
+// Type pairing: Instrument Sans for text and UI, Instrument Serif for display accents.
+const sans = Instrument_Sans({
   subsets: ["latin"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-sans",
+});
+
+const serif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  style: ["normal", "italic"],
+  display: "swap",
+  variable: "--font-accent",
 });
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -227,7 +236,7 @@ const jsonLd = {
 // ─── Root Layout ──────────────────────────────────────────────────────────────
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
       <head>
         {/* Windows tile config */}
         <meta name="msapplication-TileColor" content="#080808" />
@@ -244,7 +253,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} bg-app-bg text-app-ink`}>
+      <body className="font-sans bg-app-bg text-app-ink">
         {children}
         <SiteFooter />
       </body>

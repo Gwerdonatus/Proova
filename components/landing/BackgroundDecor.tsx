@@ -6,7 +6,7 @@ export function BackgroundDecor() {
     // ✅ z-0 makes it visible (not behind the page background)
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
       {/* Right-side ribbon zone */}
-      <div className="absolute right-[-240px] top-[-140px] h-[920px] w-[920px] opacity-95 sm:opacity-100">
+      <div className="absolute left-[-140px] top-[280px] h-[380px] w-[620px] sm:left-auto sm:right-[-240px] sm:top-[-140px] sm:h-[920px] sm:w-[920px]">
         {/* Soft ambient base (NOT glow on ribbons) */}
         <div className="absolute inset-0 rounded-full bg-white/12 blur-3xl" />
         <svg
@@ -125,8 +125,6 @@ export function BackgroundDecor() {
         </svg>
         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-transparent to-white/0" />
       </div>
-      {/* Mobile: fade ribbons a bit so text stays clean */}
-      <div className="absolute inset-0 sm:hidden bg-gradient-to-b from-white/0 via-white/0 to-white/10" />
     </div>
   );
 }
