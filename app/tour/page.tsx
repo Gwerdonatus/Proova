@@ -447,21 +447,24 @@ export default function TourPage() {
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)] lg:hidden" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent lg:hidden" />
         <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:flex lg:min-h-[max(760px,calc(100vh-56px))] lg:items-center lg:py-24">
-        <div className="grid w-full items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
-          <Reveal>
+        <div className="grid w-full items-center gap-14 lg:grid-cols-[minmax(0,6fr)_minmax(0,7fr)] lg:gap-14">
+          {/* Same type as the home hero: Bricolage Grotesque, SemiBold, tight. */}
+          <Reveal className="font-sans">
             <Label>How Proova works</Label>
-            <h1 className="mt-6 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[60px]">
-              Every sale, <Em>traced</Em> back to the ad that made it.
+            <h1 className="mt-6 text-[min(40px,10vw)] font-semibold leading-[1.04] tracking-[-0.025em] sm:text-[56px] sm:leading-[1.02] lg:text-[54px] xl:text-[60px]">
+              <span className="lg:block lg:whitespace-nowrap">Every sale, traced </span>
+              <span className="lg:block lg:whitespace-nowrap">back to the ad </span>
+              <span className="lg:block lg:whitespace-nowrap">that made it.</span>
             </h1>
-            <p className="mt-6 max-w-[420px] text-[16px] leading-[1.6] text-[#6e6e73]">
+            <p className="mt-5 max-w-[440px] text-[17px] leading-[1.55] text-[#6e6e73] sm:text-[19px]">
               Views and clicks don’t pay the bills. Proova follows each sale from the tap, through the chat, to the money in your account.
             </p>
             <div className="mt-9 flex items-center gap-6">
-              <Link href="/waitlist" className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#111] px-5 text-[14px] font-medium text-white transition hover:bg-black">
+              <Link href="/waitlist" className="group inline-flex h-12 items-center gap-2 rounded-full bg-[#111] px-6 text-[15px] font-medium text-white transition hover:bg-black">
                 Join the waitlist
                 <ArrowRight className="h-4 w-4 transition group-hover:translate-x-0.5" />
               </Link>
-              <a href="#trace" className="text-[14px] text-[#6e6e73] transition hover:text-[#111]">See the trace</a>
+              <a href="#trace" className="text-[15px] font-medium text-[#111] underline decoration-black/20 underline-offset-[6px] transition hover:decoration-black/60">See the trace</a>
             </div>
           </Reveal>
           <Reveal delay={150}>
