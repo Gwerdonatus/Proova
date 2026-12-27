@@ -367,7 +367,7 @@ const FAQS = [
 ];
 
 export default function TourPage() {
-  const filmRef = React.useRef<HTMLDivElement>(null);
+  const traceRef = React.useRef<HTMLElement>(null);
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
       {/* Top bar */}
@@ -389,6 +389,13 @@ export default function TourPage() {
         </div>
       </header>
 
+      {/* Desktop: lines spray in from the right edge at the divider, across the hero and into the trace section */}
+      <TraceBurst
+        anchorRef={traceRef}
+        side="right"
+        className="pointer-events-none absolute right-0 top-0 z-0 hidden h-[max(1800px,calc(100vh+900px))] w-1/2 overflow-hidden lg:block"
+      />
+
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         {/* The ribbon from the film, flowing behind the hero */}
@@ -397,10 +404,7 @@ export default function TourPage() {
         </div>
         <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)] lg:hidden" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent lg:hidden" />
-        {/* Desktop: a dome of lines rising from the divider under the film; sparks travel back to one point */}
-        <TraceBurst anchorRef={filmRef} className="pointer-events-none absolute inset-0 -z-10 hidden lg:block" />
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 hidden bg-[radial-gradient(closest-side,rgba(251,251,250,0.97)_55%,rgba(251,251,250,0.75)_78%,transparent)] [background-position:8%_48%] [background-repeat:no-repeat] [background-size:900px_760px] lg:block" />
-        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:flex lg:min-h-[max(760px,calc(100vh-56px))] lg:items-start lg:pb-[300px] lg:pt-[clamp(48px,9vh,112px)]">
+        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:flex lg:min-h-[max(760px,calc(100vh-56px))] lg:items-center lg:py-24">
         <div className="grid w-full items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal>
             <Label>How Proova works</Label>
@@ -418,17 +422,15 @@ export default function TourPage() {
               <a href="#trace" className="text-[14px] text-[#6e6e73] transition hover:text-[#111]">See the trace</a>
             </div>
           </Reveal>
-          <div ref={filmRef}>
-            <Reveal delay={150}>
-              <Film />
-            </Reveal>
-          </div>
+          <Reveal delay={150}>
+            <Film />
+          </Reveal>
         </div>
         </div>
       </section>
 
       {/* The trace */}
-      <section id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
+      <section ref={traceRef} id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
           <Reveal className="mx-auto max-w-[760px] text-center">
             <Label>The trace</Label>

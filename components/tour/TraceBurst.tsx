@@ -47,10 +47,15 @@ function makeRays(): Ray[] {
 
 export default function TraceBurst({
   anchorRef,
+  side = "bottom",
   className,
 }: {
-  /** The burst is centred horizontally under this element (falls back to the middle). */
+  /**
+   * side="bottom": the burst rises from the bottom edge, centred under this element.
+   * side="right": the burst sprays in from the right edge, level with the top of this element.
+   */
   anchorRef?: React.RefObject<HTMLElement>;
+  side?: "bottom" | "right";
   className?: string;
 }) {
   const canvasRef = React.useRef<HTMLCanvasElement>(null);
@@ -70,26 +75,34 @@ export default function TraceBurst({
 
     const layout = () => {
       const r = canvas.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = 1; // like Stripe: hairlines at 1x look the same on Retina and cost a quarter of the pixels
       w = r.width;
       h = r.height;
       canvas.width = Math.round(w * dpr);
       canvas.height = Math.round(h * dpr);
       const a = anchorRef?.current?.getBoundingClientRect();
-      ox = a ? a.left + a.width / 2 - r.left : w / 2;
-      oy = h - 1;
-      R = Math.min(h * 0.66, w * 0.4, 620);
+      if (side === "right") {
+        // The canvas only needs to be as tall as the fan.
+        ox = w + 1;
+        oy = a ? a.top - r.top : h / 2;
+        R = Math.min(w * 0.9, 640);
+      } else {
+        ox = a ? a.left + a.width / 2 - r.left : w / 2;
+        oy = h - 1;
+        R = Math.min(h * 0.66, w * 0.4, 620);
+      }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, R);
       grad.addColorStop(0, "#ff8a3d");
       grad.addColorStop(0.22, "#ff7a8a");
       grad.addColorStop(0.5, "#b05cff");
-      grad.addColorStop(0.8, "#6b4dff");
-      grad.addColorStop(1, "#4d5bff");
+      grad.addColorStop(0.8, "rgba(107,77,255,0.85)");
+      grad.addColorStop(1, "rgba(77,91,255,0.25)");
       if (glowRef.current) {
         glowRef.current.style.left = `${ox}px`;
-        glowRef.current.style.width = `${R * 3.1}px`;
-        glowRef.current.style.height = `${R * 1.25}px`;
+        glowRef.current.style.top = side === "right" ? `${oy}px` : "";
+        glowRef.current.style.width = `${side === "right" ? R * 1.25 : R * 3.1}px`;
+        glowRef.current.style.height = `${side === "right" ? R * 3.1 : R * 1.25}px`;
       }
     };
 
@@ -116,8 +129,10 @@ export default function TraceBurst({
         if (yy < 0.015) continue; // would dip below the line
         const persp = 1 / (1 - zz * 0.22);
         const L = r.len * R * grow * persp;
-        const tx = ox + x * L * WIDE;
-        const ty = oy - yy * L;
+        // "along" runs out from the edge, "across" spreads along it
+        const along = yy * L, across = x * L * WIDE;
+        const tx = side === "right" ? ox - along : ox + across;
+        const ty = side === "right" ? oy + across : oy - along;
         const b = zz < -0.3 ? 0 : zz < 0.3 ? 1 : 2;
         const p = buckets[b];
         p.moveTo(ox, oy);
@@ -130,32 +145,33 @@ export default function TraceBurst({
         if (r.spark >= 0 && grow > 0.98 && !reduced) {
           // travels inward, tip -> centre, then starts again
           const f = 1 - ((r.spark + t * r.sparkSpeed) % 1);
-          const sx = ox + x * L * WIDE * f;
-          const sy = oy - yy * L * f;
+          const sx = ox + (tx - ox) * f;
+          const sy = oy + (ty - oy) * f;
           sparkPath.p.moveTo(sx + 2.2, sy);
           sparkPath.p.arc(sx, sy, 2.2, 0, Math.PI * 2);
         }
       }
 
+      // Draw everything in one ink, then colour it in a single pass:
+      // warm at the centre, violet toward the tips, fading out at the very ends.
       ctx.globalCompositeOperation = "source-over";
       ctx.lineWidth = 0.75;
+      ctx.strokeStyle = "#000";
+      ctx.fillStyle = "#000";
       const alphas = [0.28, 0.55, 0.9];
       for (let b = 0; b < 3; b++) {
         ctx.globalAlpha = alphas[b];
-        ctx.strokeStyle = "#000";
-        ctx.fillStyle = "#000";
         ctx.stroke(buckets[b]);
         ctx.fill(buckets[b]);
       }
       ctx.globalAlpha = 1;
       ctx.fill(sparkPath.p);
-      // Colour everything drawn so far in one pass: warm at the centre, violet at the tips.
       ctx.globalCompositeOperation = "source-in";
       ctx.fillStyle = grad!;
       ctx.fillRect(0, 0, w, h);
       // Sparks get a soft white core so they read as light.
       ctx.globalCompositeOperation = "source-over";
-      ctx.globalAlpha = 0.85;
+      ctx.globalAlpha = 0.7;
       ctx.fillStyle = "#fff";
       ctx.fill(sparkPath.p);
       ctx.globalAlpha = 1;
@@ -169,12 +185,16 @@ export default function TraceBurst({
     const start = performance.now();
     const GROW_MS = 1600;
 
+    let last = 0;
     const frame = (now: number) => {
+      raf = requestAnimationFrame(frame);
+      // The motion is slow, so ~30 redraws a second look identical and leave the page room to scroll at 60.
+      if (now - last < 30) return;
+      last = now;
       const el = now - start;
       const g = Math.min(1, el / GROW_MS);
       const grow = 1 - Math.pow(1 - g, 3);
       draw(el / 1000, grow);
-      raf = requestAnimationFrame(frame);
     };
     const play = () => {
       if (running || reduced) return;
@@ -212,14 +232,18 @@ export default function TraceBurst({
       io.disconnect();
       document.removeEventListener("visibilitychange", onVis);
     };
-  }, [anchorRef]);
+  }, [anchorRef, side]);
 
   return (
     <div aria-hidden className={className}>
       {/* Soft dusk glow behind the lines (static, so it costs nothing per frame) */}
       <div
         ref={glowRef}
-        className="absolute bottom-0 -translate-x-1/2 translate-y-[38%] rounded-[50%]"
+        className={
+          side === "right"
+            ? "absolute -translate-x-[62%] -translate-y-1/2 rounded-[50%]"
+            : "absolute bottom-0 -translate-x-1/2 translate-y-[38%] rounded-[50%]"
+        }
         style={{
           background:
             "radial-gradient(closest-side, rgba(255,150,110,0.55), rgba(255,140,190,0.38) 38%, rgba(190,160,255,0.28) 66%, rgba(190,160,255,0) 100%)",
