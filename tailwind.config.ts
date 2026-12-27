@@ -13,13 +13,14 @@ const config: Config = {
       },
       colors: {
         app: {
-          bg: "#fbfaf8",
+          // One neutral, slightly warm family. The ribbon gradient is the only colour.
+          bg: "#fafaf9",
           card: "#ffffff",
-          ink: "#111827",
-          muted: "#6b7280",
-          border: "#e5e7eb",
-          accent: "#8b5a2b",  // warm brown
-          accent2: "#d1a676"
+          ink: "#0c0a09",
+          muted: "#6f6a66",
+          border: "#e7e5e4",
+          accent: "#0c0a09",
+          accent2: "#a8a29e"
         }
       },
       boxShadow: {

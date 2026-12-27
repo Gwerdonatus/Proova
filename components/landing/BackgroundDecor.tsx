@@ -6,14 +6,15 @@ export function BackgroundDecor() {
     // ✅ z-0 makes it visible (not behind the page background)
     <div className="pointer-events-none absolute inset-0 overflow-hidden z-0">
       {/* Right-side ribbon zone */}
-      <div className="absolute left-[-140px] top-[280px] h-[380px] w-[620px] sm:left-auto sm:right-[-240px] sm:top-[-140px] sm:h-[920px] sm:w-[920px]">
+      <div className="absolute left-[-140px] right-[-140px] top-[250px] h-[520px] sm:left-[-260px] sm:right-[-220px] sm:top-[400px] lg:left-auto lg:right-[-360px] xl:right-[-240px] lg:top-[-140px] lg:h-[920px] lg:w-[920px]">
         {/* Soft ambient base (NOT glow on ribbons) */}
         <div className="absolute inset-0 rounded-full bg-white/12 blur-3xl" />
         <svg
-          className="absolute inset-0 h-full w-full"
           viewBox="0 0 1200 800"
           preserveAspectRatio="none"
           aria-hidden="true"
+          // Desktop: fade the ribbons' left ends so they emerge from behind the payment card instead of ending in caps.
+          className="absolute inset-0 h-full w-full lg:[-webkit-mask-image:linear-gradient(90deg,transparent_25%,#000_50%)] lg:[mask-image:linear-gradient(90deg,transparent_25%,#000_50%)]"
         >
           <defs>
             {/* Bright logo palette */}
@@ -30,10 +31,10 @@ export function BackgroundDecor() {
             </linearGradient>
             {/* Faded ribbon gradient */}
             <linearGradient id="homeC" x1="0" y1="1" x2="1" y2="0">
-              <stop offset="0%" stopColor="#FF2D2D" stopOpacity="0.45" />
-              <stop offset="40%" stopColor="#FFB000" stopOpacity="0.40" />
-              <stop offset="70%" stopColor="#2F7BFF" stopOpacity="0.42" />
-              <stop offset="100%" stopColor="#8A2BFF" stopOpacity="0.45" />
+              <stop offset="0%" stopColor="#FF2D2D"  />
+              <stop offset="40%" stopColor="#FFB000"  />
+              <stop offset="70%" stopColor="#2F7BFF"  />
+              <stop offset="100%" stopColor="#8A2BFF"  />
             </linearGradient>
           </defs>
           {/* RIBBON A */}
@@ -101,7 +102,7 @@ export function BackgroundDecor() {
             />
           </path>
           {/* RIBBON C */}
-          <path fill="none" stroke="url(#homeC)" strokeWidth="28" strokeLinecap="round" opacity="0.38">
+          <path fill="none" stroke="url(#homeC)" strokeWidth="18" strokeLinecap="round" opacity="0.9">
             <animate
               attributeName="d"
               dur="15s"

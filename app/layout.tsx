@@ -1,22 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Poppins, Instrument_Serif } from "next/font/google";
+import { Poppins } from "next/font/google";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 
-// Type pairing: Poppins for text and UI, Instrument Serif for display accents.
+// One typeface across the site: Poppins.
 const sans = Poppins({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-sans",
-});
-
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  display: "swap",
-  variable: "--font-accent",
 });
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -237,7 +229,7 @@ const jsonLd = {
 // ─── Root Layout ──────────────────────────────────────────────────────────────
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable}`}>
+    <html lang="en" className={sans.variable}>
       <head>
         {/* Windows tile config */}
         <meta name="msapplication-TileColor" content="#080808" />

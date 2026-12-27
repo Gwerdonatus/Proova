@@ -21,7 +21,7 @@ body{
 a { color: inherit; }
 
 ::selection{
-  background: rgba(139, 90, 43, 0.18);
+  background: rgba(12, 10, 9, 0.12);
 }
 
 /* Slightly nicer focus outlines for keyboard users */
