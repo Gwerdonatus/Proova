@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import Image from "next/image";
-import { Button } from "@/components/ui";
+import Link from "next/link";
 
 function useScrolled(threshold = 10) {
   const [scrolled, setScrolled] = React.useState(false);
@@ -18,7 +18,7 @@ function useScrolled(threshold = 10) {
 }
 
 export function SiteHeader({
-  onWatchDemo, // now: "See how it works"
+  onWatchDemo,
   onJoinWaitlist,
 }: {
   onWatchDemo: () => void;
@@ -29,39 +29,31 @@ export function SiteHeader({
   return (
     <header
       className={[
-        "sticky top-0 z-30 transition-all duration-200",
-        // Flows with hero at top
-        scrolled
-          ? "bg-app-bg/85 backdrop-blur border-b border-app-border shadow-soft"
-          : "bg-transparent border-b border-transparent",
+        "sticky top-0 z-30 transition-colors duration-200",
+        scrolled ? "border-b border-app-border bg-app-bg/85 backdrop-blur" : "border-b border-transparent",
       ].join(" ")}
     >
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
-        <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center overflow-hidden rounded-2xl border border-app-border bg-white shadow-soft">
-            <Image
-              src="/proova.png"
-              alt="Proova"
-              width={56}
-              height={56}
-              className="h-full w-full object-contain"
-              priority
-            />
-          </div>
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8">
+        <Link href="/" className="flex items-center gap-2">
+          <Image src="/proova.png" alt="" width={56} height={56} className="h-7 w-7 object-contain" priority />
+          <span className="text-[18px] font-semibold tracking-[-0.03em] text-app-ink">Proova</span>
+        </Link>
 
-          <div className="leading-tight">
-            <div className="text-sm font-semibold tracking-tight text-app-ink">Proova</div>
-            <div className="text-xs text-app-muted">Every sale, traced</div>
-          </div>
-        </div>
-
-        {/* Desktop actions only */}
-        <div className="hidden items-center gap-2 md:flex">
-          <Button variant="secondary" onClick={onWatchDemo}>
-            See how it works
-          </Button>
-          <Button onClick={onJoinWaitlist}>Join waitlist</Button>
-        </div>
+        <nav className="hidden items-center gap-8 md:flex">
+          <button type="button" onClick={onWatchDemo} className="text-[14px] text-app-muted transition hover:text-app-ink">
+            How it works
+          </button>
+          <Link href="/pricing" className="text-[14px] text-app-muted transition hover:text-app-ink">
+            Pricing
+          </Link>
+          <button
+            type="button"
+            onClick={onJoinWaitlist}
+            className="inline-flex h-9 items-center rounded-full bg-app-ink px-4 text-[14px] font-medium text-white transition hover:bg-black"
+          >
+            Join waitlist
+          </button>
+        </nav>
       </div>
     </header>
   );

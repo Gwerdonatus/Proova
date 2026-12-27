@@ -21,10 +21,37 @@ body{
 a { color: inherit; }
 
 ::selection{
-  background: rgba(139, 90, 43, 0.18);
+  background: rgba(12, 10, 9, 0.12);
 }
 
 /* Slightly nicer focus outlines for keyboard users */
 :focus-visible{
   outline: none;
+}
+
+/* Desktop hero ribbons: draw in once on load. */
+.ribbon-draw {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 1;
+  animation: ribbon-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-draw { animation: none; stroke-dashoffset: 0; }
+  svg animate { display: none; }
+}
+
+
+/* Mobile hero: a soft wash of the ribbon colours drifting slowly in the background. */
+.glow-blob { animation: glow-drift 18s ease-in-out infinite alternate; will-change: transform; }
+.glow-blob-2 { animation-duration: 23s; animation-delay: -7s; }
+.glow-blob-3 { animation-duration: 29s; animation-delay: -13s; }
+@keyframes glow-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-18%, 10%, 0) scale(1.15); }
+  100% { transform: translate3d(12%, -6%, 0) scale(0.95); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .glow-blob { animation: none; }
 }

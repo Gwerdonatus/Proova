@@ -1,12 +1,14 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Inter } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 
-const inter = Inter({
+// One typeface across the site: Bricolage Grotesque (variable, with optical sizes).
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
+  axes: ["opsz"],
   display: "swap",
-  variable: "--font-inter",
+  variable: "--font-sans",
 });
 
 // ─── Constants ────────────────────────────────────────────────────────────────
@@ -227,7 +229,7 @@ const jsonLd = {
 // ─── Root Layout ──────────────────────────────────────────────────────────────
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={inter.variable}>
+    <html lang="en" className={sans.variable}>
       <head>
         {/* Windows tile config */}
         <meta name="msapplication-TileColor" content="#080808" />
@@ -244,7 +246,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
       </head>
-      <body className={`${inter.className} bg-app-bg text-app-ink`}>
+      <body className="font-sans bg-app-bg text-app-ink">
         {children}
         <SiteFooter />
       </body>
