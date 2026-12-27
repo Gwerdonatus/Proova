@@ -3,6 +3,7 @@
 import * as React from "react";
 
 import { BackgroundDecor } from "@/components/landing/BackgroundDecor";
+import { MobileRibbons } from "@/components/landing/MobileRibbons";
 import { SiteHeader } from "@/components/landing/SiteHeader";
 import { HeroSection } from "@/components/landing/HeroSection";
 import { HowItWorksSection } from "@/components/landing/HowItWorksSection";
@@ -21,6 +22,7 @@ export default function LandingPage() {
   return (
     <main id="top" className="relative min-h-screen bg-app-bg text-app-ink">
       <BackgroundDecor />
+      <MobileRibbons anchorId="hero-cta-end" />
 
       <SiteHeader onWatchDemo={goTour} onJoinWaitlist={goWaitlist} />
 

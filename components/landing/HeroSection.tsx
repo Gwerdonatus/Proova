@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { Ribbons } from "@/components/landing/BackgroundDecor";
 
 export function HeroSection({
   onJoinWaitlist,
@@ -12,8 +11,8 @@ export function HeroSection({
   onViewPricing?: () => void;
 }) {
   return (
-    // Below lg the hero fills exactly one screen: text on top, the ribbons closing it at the bottom edge.
-    <section className="relative z-10 flex min-h-[calc(100svh-4rem)] flex-col lg:block lg:min-h-0">
+    // Below lg the hero fills exactly one screen; MobileRibbons (page level) run through it from the top edge.
+    <section className="relative z-10 min-h-[calc(100svh-4rem)] lg:min-h-0">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
         <div className="pt-10 sm:pt-20 lg:pb-40 lg:pt-28">
           <h1 className="text-[min(40px,10vw)] font-semibold leading-[1.04] tracking-[-0.025em] text-app-ink sm:text-[60px] sm:leading-[1.02] xl:text-[76px]">
@@ -41,20 +40,10 @@ export function HeroSection({
               See how it works
             </button>
           </div>
-          <p className="mt-3 text-center text-[13px] text-app-muted sm:mt-4 sm:text-left">Free to join · Early access for sellers</p>
+          <p id="hero-cta-end" className="mt-3 text-center text-[13px] text-app-muted sm:mt-4 sm:text-left">Free to join · Early access for sellers</p>
         </div>
       </div>
 
-      {/* Mobile and tablet: the ribbons sit in the flow, filling the rest of the first screen. Each is a sales channel. */}
-      <div className="pointer-events-none relative mt-auto flex flex-1 items-end overflow-hidden pt-6 lg:hidden">
-        <Ribbons
-          id="mob"
-          labels
-          viewBox="190 130 1040 660"
-          preserveAspectRatio="xMidYMid meet"
-          className="relative left-1/2 block w-[185%] shrink-0 max-w-none -translate-x-[46%] sm:w-[130%] sm:-translate-x-1/2"
-        />
-      </div>
     </section>
   );
 }

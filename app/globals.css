@@ -47,3 +47,22 @@ a { color: inherit; }
   .ribbon-label { animation: none; opacity: 0.95; }
   svg animate { display: none; }
 }
+
+/* Mobile ribbons: a slow, slight drift so they feel alive. */
+.ribbon-sway-a { animation: ribbon-sway 9s ease-in-out infinite alternate; }
+.ribbon-sway-b { animation: ribbon-sway 11s ease-in-out -3s infinite alternate; }
+.ribbon-sway-c { animation: ribbon-sway 13s ease-in-out -6s infinite alternate; }
+@keyframes ribbon-sway { from { transform: translate(0, -5px); } to { transform: translate(-4px, 6px); } }
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-sway-a, .ribbon-sway-b, .ribbon-sway-c { animation: none; }
+}
+
+/* Same draw-in, starting from the path's end (used where a path is stored end-first). */
+.ribbon-draw-rev {
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: -1;
+  animation: ribbon-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+}
+@media (prefers-reduced-motion: reduce) {
+  .ribbon-draw-rev { animation: none; stroke-dashoffset: 0; }
+}
