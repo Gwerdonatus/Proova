@@ -244,7 +244,8 @@ export function SiteFooter() {
     pathname?.startsWith("/dashboard") ||
     pathname?.startsWith("/auth");
 
-  if (isDashboardLike) return null;
+  // The tour page renders its own minimal footer.
+  if (isDashboardLike || pathname === "/tour") return null;
 
   function goWaitlist() {
     router.push("/waitlist");
