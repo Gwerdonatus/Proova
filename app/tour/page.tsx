@@ -5,8 +5,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play, VolumeX } from "lucide-react";
 import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
-import TourDesktop from "./TourDesktop";
-import { FAQS, NEEDS } from "./content";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -76,6 +74,52 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
+// Desktop ribbon: two strands, no live blur. It draws in once, then drifts on the GPU.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const MAIN_PATH = "M -140 925 C 240 900 520 830 760 715 S 1180 400 1580 250";
+const FAINT_PATH = "M -140 870 C 300 885 640 850 920 755 S 1320 520 1580 430";
+
+function LightRibbon() {
+  return (
+    <div className="tour-ribbon absolute inset-0">
+      <svg className="h-full w-full" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <defs>
+          <linearGradient id="tour-rb-main" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#FF3B30" stopOpacity="0" />
+            <stop offset="0.12" stopColor="#FF3B30" stopOpacity="0.85" />
+            <stop offset="0.3" stopColor="#FFB000" />
+            <stop offset="0.66" stopColor="#2F7BFF" />
+            <stop offset="1" stopColor="#8A2BFF" />
+          </linearGradient>
+          <linearGradient id="tour-rb-faint" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#8A2BFF" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#8A2BFF" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#2F7BFF" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path className="tour-ribbon-draw" d={FAINT_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-faint)" strokeWidth="16" strokeLinecap="round" />
+        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-main)" strokeWidth="42" strokeLinecap="round" />
+        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.35" transform="translate(0 -9)" />
+      </svg>
+      <style>{`
+        .tour-ribbon { will-change: transform; animation: tourRibbonDrift 16s ease-in-out infinite; }
+        .tour-ribbon-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tourRibbonDraw 1.6s cubic-bezier(.65,0,.35,1) .15s forwards; }
+        @keyframes tourRibbonDraw { to { stroke-dashoffset: 0; } }
+        @keyframes tourRibbonDrift {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(-1.2%, 1.4%, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tour-ribbon { animation: none; }
+          .tour-ribbon-draw { animation: none; stroke-dashoffset: 0; }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
 // Film
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -88,11 +132,8 @@ function Film() {
     const v = ref.current;
     if (!v) return;
     v.muted = true;
-    // Only the layout on screen loads its video (the other one is display:none).
-    if (!v.offsetParent) return;
     // Respect reduced-motion: no autoplay, the poster stays.
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
-    v.src = PREVIEW_SRC;
     void v.play().catch(() => {});
   }, []);
 
@@ -112,10 +153,12 @@ function Film() {
         <video
           ref={ref}
           className="block aspect-video w-full"
+          src={PREVIEW_SRC}
           poster={VIDEO_POSTER}
-          preload="none"
+          preload="auto"
           muted
           loop
+          autoPlay
           playsInline
           controls={mode === "full"}
         >
@@ -355,13 +398,22 @@ function MonthBar() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
+const NEEDS = [
+  ["A link to share", "In an ad, a post, a bio or a creator’s caption. No website needed."],
+  ["Your bank details", "Saved once, included in every payment request you send."],
+  ["A statement export", "CSV, Excel or PDF from your banking app. No bank login, ever."],
+];
+
+const FAQS = [
+  ["Will my customers really add the code?", "On WhatsApp it’s already in their first message, and your payment request asks for it so you can confirm their order fast. Proova shows how many sales carried a code each month, so you know how complete the picture is."],
+  ["How is this different from my ads dashboard?", "Ad dashboards stop at the click. Proova starts from the money in your account and works back to the ad that brought it."],
+  ["Do I need a website?", "No. A Proova link can open a WhatsApp chat with you directly, or send people to your store if you have one."],
+  ["Where is Proova available?", "For sellers in Nigeria, the US, the UK and the eurozone, each account in its own currency. Nothing is converted. Everywhere else, join the waitlist."],
+];
+
 export default function TourPage() {
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased lg:bg-white">
-      {/* Desktop has its own layout. Everything below it is the phone and tablet layout. */}
-      <TourDesktop />
-
-      <div className="lg:hidden" style={{ fontFamily: SANS }}>
+    <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
       {/* Top bar */}
       <header className="sticky top-0 z-40 bg-[#fbfbfa]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-5 sm:px-8">
@@ -380,6 +432,11 @@ export default function TourPage() {
           </Link>
         </div>
       </header>
+
+      {/* Desktop: the ribbon flows out of the hero and fades into the next section */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[max(960px,calc(100vh+140px))] overflow-hidden lg:block">
+        <LightRibbon />
+      </div>
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
@@ -535,7 +592,6 @@ export default function TourPage() {
           </Reveal>
         </div>
       </section>
-      </div>
     </main>
   );
 }
