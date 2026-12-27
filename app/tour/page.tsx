@@ -266,42 +266,45 @@ function Trace() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// Views vs sales
+// The real app: dashboard on a laptop-sized window and on a phone
 // ─────────────────────────────────────────────────────────────────────────────
 
-const CREATORS = [
-  { n: "Ada", views: 48200, sales: 3 },
-  { n: "Tolu", views: 9400, sales: 27 },
-];
-
-function ViewsVsSales() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.3);
-  const maxV = 48200;
-  const maxS = 27;
+function AppShowcase() {
   return (
-    <div ref={ref} className="rounded-[22px] bg-white p-6 ring-1 ring-black/[0.06] sm:p-8">
-      <div className="grid grid-cols-[64px_1fr_1fr] gap-x-5 border-b border-black/[0.06] pb-3">
-        <span />
-        <Label>Views</Label>
-        <Label>Sales</Label>
+    <div className="relative pb-[68%] pr-[4%] sm:pb-[7%] sm:pr-[8%]">
+      {/* Browser window */}
+      <div className="overflow-hidden rounded-[14px] bg-white shadow-[0_50px_100px_-40px_rgba(0,0,0,0.35),0_0_0_1px_rgba(0,0,0,0.06)] sm:rounded-[18px]">
+        <div className="flex h-7 items-center gap-1.5 border-b border-black/[0.06] bg-[#f6f6f6] px-3 sm:h-9 sm:px-4">
+          <span className="h-2 w-2 rounded-full bg-[#ff5f57] sm:h-2.5 sm:w-2.5" />
+          <span className="h-2 w-2 rounded-full bg-[#febc2e] sm:h-2.5 sm:w-2.5" />
+          <span className="h-2 w-2 rounded-full bg-[#28c840] sm:h-2.5 sm:w-2.5" />
+          <span className="mx-auto hidden rounded-md bg-white px-10 py-0.5 text-[11px] text-[#8a8a8e] ring-1 ring-black/[0.05] sm:block">proova.app/dashboard</span>
+        </div>
+        <Image
+          src="/tour/app-dashboard-desktop.jpg"
+          alt="Proova revenue dashboard: net revenue ₦313,000, 79% of sales carried a code, top platforms TikTok, Instagram and WhatsApp, top creators Tolu and Chioma"
+          width={2880}
+          height={1880}
+          sizes="(min-width: 1200px) 1000px, 92vw"
+          className="block h-auto w-full"
+        />
       </div>
-      {CREATORS.map((c, k) => (
-        <div key={c.n} className="grid grid-cols-[64px_1fr_1fr] items-center gap-x-5 border-b border-black/[0.06] py-5 last:border-0 last:pb-0">
-          <div className="text-[15px] font-medium text-[#111]">{c.n}</div>
-          <div>
-            <div className="text-[13px] tabular-nums text-[#8a8a8e]" style={{ fontFamily: MONO }}>{c.views.toLocaleString("en-US")}</div>
-            <div className="mt-2 h-[3px] rounded-full bg-black/[0.06]">
-              <div className="h-[3px] rounded-full bg-[#c7c7cc] transition-[width] duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)]" style={{ width: inView ? `${(c.views / maxV) * 100}%` : "0%", transitionDelay: `${k * 200}ms` }} />
-            </div>
-          </div>
-          <div>
-            <div className="text-[13px] tabular-nums text-[#111]" style={{ fontFamily: MONO }}>{c.sales}</div>
-            <div className="mt-2 h-[3px] rounded-full bg-black/[0.06]">
-              <div className="h-[3px] rounded-full bg-[#111] transition-[width] duration-[1400ms] ease-[cubic-bezier(.16,1,.3,1)]" style={{ width: inView ? `${(c.sales / maxS) * 100}%` : "0%", transitionDelay: `${300 + k * 200}ms` }} />
-            </div>
+
+      {/* Phone */}
+      <div className="absolute bottom-0 right-[6%] w-[54%] sm:right-0 sm:w-[24%]">
+        <div className="rounded-[22px] bg-[#111] p-[5px] shadow-[0_40px_80px_-30px_rgba(0,0,0,0.5)] sm:rounded-[34px] sm:p-[7px]">
+          <div className="overflow-hidden rounded-[18px] bg-white sm:rounded-[28px]">
+            <Image
+              src="/tour/app-dashboard-phone.jpg"
+              alt="The same dashboard on a phone: TikTok ₦177,500, Instagram ₦52,000, WhatsApp ₦39,000; Tolu ₦165,000, Chioma ₦52,000"
+              width={780}
+              height={1560}
+              sizes="(min-width: 1200px) 240px, (min-width: 640px) 24vw, 54vw"
+              className="block h-auto w-full"
+            />
           </div>
         </div>
-      ))}
+      </div>
     </div>
   );
 }
@@ -435,23 +438,23 @@ export default function TourPage() {
         </div>
       </section>
 
-      {/* Views vs sales */}
+      {/* The real app */}
       <section className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
-        <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
-          <Reveal>
+        <Reveal className="grid gap-6 lg:grid-cols-2 lg:items-end lg:gap-20">
+          <div>
             <Label>What you finally see</Label>
             <h2 className="mt-5 text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[44px]">
               Views aren’t sales. <Em>Now you can tell.</Em>
             </h2>
-            <p className="mt-5 max-w-[440px] text-[16px] leading-[1.6] text-[#6e6e73]">
-              The creator with the biggest audience isn’t always the one bringing in money. Proova shows real sales by platform, post and creator, so you spend where it works.
-            </p>
-          </Reveal>
-          <Reveal delay={150}>
-            <ViewsVsSales />
-            <p className="mt-3 text-right text-[12px] text-[#8a8a8e]">Example numbers</p>
-          </Reveal>
-        </div>
+          </div>
+          <p className="max-w-[460px] text-[16px] leading-[1.6] text-[#6e6e73]">
+            Your dashboard ranks platforms and creators by the money they actually brought in, on your laptop and on your phone. The biggest audience isn’t always the one that sells.
+          </p>
+        </Reveal>
+        <Reveal delay={150} className="mt-14 sm:mt-20">
+          <AppShowcase />
+          <p className="mt-6 text-[12px] text-[#8a8a8e]" style={{ fontFamily: MONO }}>THE PROOVA APP · DEMO SHOP</p>
+        </Reveal>
       </section>
 
       {/* Honest counting */}
