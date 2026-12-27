@@ -1,11 +1,12 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Poppins, Instrument_Serif } from "next/font/google";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 
-// Type pairing: Instrument Sans for text and UI, Instrument Serif for display accents.
-const sans = Instrument_Sans({
+// Type pairing: Poppins for text and UI, Instrument Serif for display accents.
+const sans = Poppins({
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
   variable: "--font-sans",
 });
