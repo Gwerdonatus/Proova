@@ -1,25 +1,38 @@
 "use client";
 
 import * as React from "react";
-import { Button } from "@/components/ui";
 
+/** Mobile only: one button that slides up once the hero (which has its own button) is scrolled away. */
 export function MobileStickyCTA({
   onJoinWaitlist,
-  onWatchDemo, // now: "See how it works"
 }: {
   onJoinWaitlist: () => void;
-  onWatchDemo: () => void;
+  onWatchDemo?: () => void;
 }) {
+  const [show, setShow] = React.useState(false);
+
+  React.useEffect(() => {
+    const onScroll = () => setShow(window.scrollY > window.innerHeight * 0.8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
   return (
-    <div className="fixed bottom-3 left-0 right-0 z-30 mx-auto flex max-w-md justify-center px-4 md:hidden pb-[env(safe-area-inset-bottom)]">
-      <div className="flex w-full gap-2 rounded-2xl border border-app-border bg-white p-2 shadow-soft">
-        <Button className="flex-1 h-11" onClick={onJoinWaitlist}>
-          Join waitlist
-        </Button>
-        <Button className="flex-1 h-11" variant="secondary" onClick={onWatchDemo}>
-          See how it works
-        </Button>
-      </div>
+    <div
+      className={[
+        "fixed inset-x-0 bottom-0 z-30 px-4 pb-[calc(12px+env(safe-area-inset-bottom))] transition-all duration-300 md:hidden",
+        show ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-4 opacity-0",
+      ].join(" ")}
+    >
+      <button
+        type="button"
+        onClick={onJoinWaitlist}
+        tabIndex={show ? 0 : -1}
+        className="flex h-[52px] w-full items-center justify-center rounded-full bg-app-ink text-[16px] font-medium text-white shadow-[0_12px_32px_-8px_rgba(0,0,0,0.35)] active:scale-[0.99]"
+      >
+        Join the waitlist
+      </button>
     </div>
   );
 }
