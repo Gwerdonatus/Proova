@@ -358,7 +358,14 @@ export default function TourPage() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
+      <section className="relative isolate overflow-hidden">
+        {/* The ribbon from the film, flowing behind the hero */}
+        <div aria-hidden className="absolute inset-0 -z-10 opacity-50 sm:opacity-100">
+          <AuthRibbonBg />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent" />
+        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal>
             <Label>How Proova works</Label>
@@ -379,6 +386,7 @@ export default function TourPage() {
           <Reveal delay={150}>
             <Film />
           </Reveal>
+        </div>
         </div>
       </section>
 
@@ -484,14 +492,8 @@ export default function TourPage() {
       </section>
 
       {/* Close */}
-      <section className="relative isolate overflow-hidden bg-[#0b0b0c] text-white">
-        {/* The ribbon from the film, glowing on black */}
-        <div aria-hidden className="absolute inset-0 opacity-90">
-          <AuthRibbonBg />
-        </div>
-        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgba(11,11,12,0.92)_35%,rgba(11,11,12,0.55)_70%,transparent)] [background-position:center] [background-repeat:no-repeat] [background-size:min(980px,150vw)_min(520px,110vw)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0b0b0c] to-transparent" />
-        <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-32 text-center sm:px-8 sm:py-44">
+      <section className="border-t border-black/[0.06] bg-[#111] text-white">
+        <div className="mx-auto max-w-[1200px] px-5 py-28 text-center sm:px-8 sm:py-36">
           <Reveal>
             <h2 className="mx-auto max-w-[980px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[64px]">
               Stop guessing. <Em>Start knowing.</Em>
