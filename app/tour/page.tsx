@@ -4,6 +4,7 @@ import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -483,8 +484,14 @@ export default function TourPage() {
       </section>
 
       {/* Close */}
-      <section className="border-t border-black/[0.06] bg-[#111] text-white">
-        <div className="mx-auto max-w-[1200px] px-5 py-28 text-center sm:px-8 sm:py-36">
+      <section className="relative isolate overflow-hidden bg-[#0b0b0c] text-white">
+        {/* The ribbon from the film, glowing on black */}
+        <div aria-hidden className="absolute inset-0 opacity-90">
+          <AuthRibbonBg />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 bg-[radial-gradient(closest-side,rgba(11,11,12,0.92)_35%,rgba(11,11,12,0.55)_70%,transparent)] [background-position:center] [background-repeat:no-repeat] [background-size:min(980px,150vw)_min(520px,110vw)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-[#0b0b0c] to-transparent" />
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-32 text-center sm:px-8 sm:py-44">
           <Reveal>
             <h2 className="mx-auto max-w-[980px] text-[40px] font-medium leading-[1.04] tracking-[-0.035em] sm:text-[64px]">
               Stop guessing. <Em>Start knowing.</Em>
