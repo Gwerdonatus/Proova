@@ -13,8 +13,8 @@ export function HeroSection({
   return (
     <section className="relative z-10">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="pb-[400px] pt-12 sm:pb-[420px] sm:pt-20 lg:pb-40 lg:pt-28">
-          <h1 className="text-[min(36px,9.2vw)] font-semibold leading-[1.08] tracking-[-0.03em] text-app-ink sm:text-[56px] sm:leading-[1.06] xl:text-[68px]">
+        <div className="pb-[370px] pt-12 sm:pb-[420px] sm:pt-20 lg:pb-40 lg:pt-28">
+          <h1 className="text-[min(40px,10vw)] font-semibold leading-[1.04] tracking-[-0.025em] text-app-ink sm:text-[60px] sm:leading-[1.02] xl:text-[76px]">
             <span className="block whitespace-nowrap">Know what actually</span>
             <span className="block whitespace-nowrap">made you money.</span>
           </h1>

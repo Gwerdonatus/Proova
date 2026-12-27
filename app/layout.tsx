@@ -1,12 +1,12 @@
 import "./globals.css";
 import type { Metadata, Viewport } from "next";
-import { Poppins } from "next/font/google";
+import { Bricolage_Grotesque } from "next/font/google";
 import { SiteFooter } from "@/components/landing/SiteFooter";
 
-// One typeface across the site: Poppins.
-const sans = Poppins({
+// One typeface across the site: Bricolage Grotesque (variable, with optical sizes).
+const sans = Bricolage_Grotesque({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+  axes: ["opsz"],
   display: "swap",
   variable: "--font-sans",
 });
