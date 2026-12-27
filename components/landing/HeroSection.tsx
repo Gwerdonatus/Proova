@@ -1,7 +1,6 @@
 "use client";
 
 import * as React from "react";
-import { TracedPaymentCard } from "@/components/landing/TracedPaymentCard";
 
 export function HeroSection({
   onJoinWaitlist,
@@ -13,8 +12,8 @@ export function HeroSection({
 }) {
   return (
     <section className="relative z-10">
-      <div className="mx-auto grid w-full max-w-6xl items-center px-5 sm:px-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10 lg:px-8">
-        <div className="pt-12 sm:pt-20 lg:pb-36 lg:pt-28">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
+        <div className="pb-[400px] pt-12 sm:pb-[420px] sm:pt-20 lg:pb-40 lg:pt-28">
           <h1 className="text-[min(36px,9.2vw)] font-semibold leading-[1.08] tracking-[-0.03em] text-app-ink sm:text-[56px] sm:leading-[1.06] xl:text-[68px]">
             <span className="block whitespace-nowrap">Know what actually</span>
             <span className="block whitespace-nowrap">made you money.</span>
@@ -42,10 +41,6 @@ export function HeroSection({
           </div>
         </div>
 
-        {/* The ribbons (background) run behind this card: many sources, one traced payment. */}
-        <div className="relative flex justify-center pb-[120px] pt-[100px] lg:justify-end lg:pb-0 lg:pt-0 xl:pr-16">
-          <TracedPaymentCard />
-        </div>
       </div>
     </section>
   );
