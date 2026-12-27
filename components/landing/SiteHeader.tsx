@@ -51,7 +51,7 @@ export function SiteHeader({
 
           <div className="leading-tight">
             <div className="text-sm font-semibold tracking-tight text-app-ink">Proova</div>
-            <div className="text-xs text-app-muted">Revenue proof for social commerce</div>
+            <div className="text-xs text-app-muted">Every sale, traced</div>
           </div>
         </div>
 

@@ -521,26 +521,10 @@ export default function PricingPage() {
             <div style={{ background: C.dark, borderRadius: 24, padding: "32px", display: "flex", flexDirection: "column", justifyContent: "space-between", minHeight: 260 }}>
               <div>
                 <p style={{ fontSize: 10.5, fontWeight: 600, letterSpacing: "0.1em", color: "rgba(255,255,255,0.3)", marginBottom: 14, textTransform: "uppercase" }}>Limited cohort</p>
-                <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 12px", color: C.surface, lineHeight: 1.22 }}>Thirty spots.<br />Not three hundred.</h2>
-                <p style={{ fontSize: 13, lineHeight: 1.8, color: "rgba(255,255,255,0.42)", margin: "0 0 28px" }}>A cohort of thirty means we actually know your workflow. Every founding member gets personal setup attention, direct roadmap influence, and a direct line to the team — not a help desk ticket.</p>
+                <h2 style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.03em", margin: "0 0 12px", color: C.surface, lineHeight: 1.22 }}>A small cohort.<br />Not a help desk queue.</h2>
+                <p style={{ fontSize: 13, lineHeight: 1.8, color: "rgba(255,255,255,0.42)", margin: "0 0 28px" }}>We keep the founding cohort small so we actually know your workflow. Every founding member gets personal setup attention, direct roadmap influence, and a direct line to the team — not a help desk ticket.</p>
               </div>
               <div>
-                <div style={{ display: "inline-flex", alignItems: "center", gap: 10, background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.1)", borderRadius: 999, padding: "8px 14px", marginBottom: 8 }}>
-                  <div style={{ display: "flex" }}>
-                    {["#C0A8BC", "#98B4C4", "#C4C0A0"].map((bg, i) => (
-                      <div key={i} style={{ width: 20, height: 20, borderRadius: "50%", background: bg, border: "2px solid #111111", marginLeft: i > 0 ? -6 : 0 }} />
-                    ))}
-                  </div>
-                  <span style={{ fontSize: 12, color: "rgba(255,255,255,0.38)" }}>12 DTC founders already secured a spot</span>
-                </div>
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, marginTop: 16 }}>
-                  {[{ val: "30", label: "Founder spots total" }, { val: "12", label: "Already claimed" }, { val: "18", label: "Spots remaining" }].map(s => (
-                    <div key={s.label} style={{ textAlign: "center", background: "rgba(255,255,255,0.05)", borderRadius: 12, padding: "12px 8px" }}>
-                      <div style={{ fontSize: 22, fontWeight: 700, letterSpacing: "-0.04em", color: C.surface }}>{s.val}</div>
-                      <div style={{ fontSize: 10, color: "rgba(255,255,255,0.28)", lineHeight: 1.4, marginTop: 2 }}>{s.label}</div>
-                    </div>
-                  ))}
-                </div>
                 <p style={{ fontSize: 11, color: "rgba(255,255,255,0.2)", marginTop: 12 }}>Spots close permanently on launch day.</p>
               </div>
             </div>
@@ -723,7 +707,7 @@ export default function PricingPage() {
 
               <div style={{ background: C.surface, borderRadius: 20, padding: "18px 22px", border: `1px solid ${C.borderLight}` }}>
                 <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8, textAlign: "center" }}>
-                  {[{ val: "30", label: "Founder spots total" }, { val: "12", label: "Already claimed" }, { val: "100%", label: "Feature parity" }].map(s => (
+                  {[{ val: "₦ $ £ €", label: "Shown natively, never converted" }, { val: "Annual", label: "Founder billing" }, { val: "100%", label: "Feature parity" }].map(s => (
                     <div key={s.label}>
                       <div style={{ fontSize: 26, fontWeight: 700, letterSpacing: "-0.04em", color: C.text }}>{s.val}</div>
                       <div style={{ fontSize: 10.5, color: C.muted, lineHeight: 1.4, marginTop: 2 }}>{s.label}</div>

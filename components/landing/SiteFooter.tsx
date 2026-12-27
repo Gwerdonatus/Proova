@@ -290,7 +290,7 @@ export function SiteFooter() {
                         Proova
                       </div>
                       <div className="text-[12px] text-[#737373]">
-                        Revenue proof for social commerce
+                        Every sale, traced
                       </div>
                     </div>
                   </div>

@@ -104,8 +104,8 @@ export const metadata: Metadata = {
   // ── Twitter / X ────────────────────────────────────────────────────────
   twitter: {
     card: "summary_large_image",
-    site: "@proova_app",
-    creator: "@proova_app",
+    site: "@proovaapp",
+    creator: "@proovaapp",
     title: `${SITE_NAME} — ${TAGLINE}`,
     description:
       "Know which influencer or campaign brought confirmed revenue — even when payment happens in DMs, WhatsApp, and bank transfers.",

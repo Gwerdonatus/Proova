@@ -7,23 +7,23 @@ import { Card } from "@/components/ui";
 const STEPS = [
   {
     meta: "Step 01",
-    title: "Create a unique link for each source",
-    desc: "Assign a tracked link to every influencer, campaign, or channel you want to measure. Each link is tied to a source, so you always know exactly where traffic came from.",
+    title: "Make a tracking link",
+    desc: "Pick the platform (TikTok, Instagram, WhatsApp) and, if you like, the post or the person who posts for you. Proova makes one link for it. No setup screens, no jargon.",
   },
   {
     meta: "Step 02",
-    title: "Every click is recorded instantly",
-    desc: "When someone clicks your link, Proova logs it on our servers before redirecting them — preserving a reference for payment matching. A recorded click shows a visit to the link.",
+    title: "Every click gets its own reference code",
+    desc: "When someone taps your link, Proova records the click on our servers before forwarding them, and gives it a short reference code. On WhatsApp the code is already in their message to you.",
   },
   {
     meta: "Step 03",
-    title: "Match clicks to real revenue",
-    desc: 'As sales come in, Proova links them back to the clicks that drove them. Revenue starts as "pending" and moves to "confirmed" once the transaction clears — giving you verified proof of what each source actually earned.',
+    title: "Buyers pay with the reference",
+    desc: "Send a payment request with your bank details and the reference ready to copy. Paystack checkouts carry it automatically. Proova shows how often buyers include it, so you know how much you can trace.",
   },
   {
     meta: "Step 04",
-    title: "Reconcile payouts with confidence",
-    desc: "Import your payout or invoice CSV and compare it against tracked clicks and revenue records. Proova helps you spot mismatches, resolve disputes, and settle faster.",
+    title: "Upload your statement, see what sold",
+    desc: "Upload your bank statement (CSV, Excel or PDF). Proova finds the transactions, skips duplicates, and matches each reference to its click. Anything without a code stays honestly marked as not traced yet.",
   },
 ] as const;
 
@@ -551,7 +551,7 @@ function DesktopStickyPanel({ activeMeta }: { activeMeta: string }) {
           Flow
         </div>
         <div className="mt-2 text-xl font-semibold tracking-tight text-app-ink">
-          Clicks → Proof → Reconciliation
+          Link → Reference → Payment
         </div>
         <p className="mt-3 text-sm leading-relaxed text-app-muted">
           Follow the scroll. As each step becomes active, the filament
@@ -573,7 +573,7 @@ function DesktopStickyPanel({ activeMeta }: { activeMeta: string }) {
 
         <div className="mt-5 flex flex-wrap gap-2">
           {(
-            ["Source tracking", "Revenue proof", "CSV matching"] as const
+            ["Tracking links", "Reference codes", "Statement matching"] as const
           ).map((tag) => (
             <span
               key={tag}
