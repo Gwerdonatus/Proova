@@ -409,15 +409,15 @@ export default function TourPage() {
           <Reveal className="lg:font-sans">
             <Label>How Proova works</Label>
             <h1 className="mt-6 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[60px] lg:text-[54px] lg:font-semibold lg:leading-[1.04] lg:tracking-[-0.025em] xl:text-[60px]">
+              <span className="lg:block lg:whitespace-nowrap">Follow one sale, </span>
+              <span className="lg:block lg:whitespace-nowrap">from the tap </span>
               <span className="lg:block lg:whitespace-nowrap">
-                Every sale,{" "}
-                <em className="font-[family-name:var(--font-accent)] font-normal italic tracking-[-0.01em] lg:font-sans lg:font-semibold lg:not-italic lg:tracking-[-0.025em]">traced</em>{" "}
+                to{" "}
+                <em className="font-[family-name:var(--font-accent)] font-normal italic tracking-[-0.01em] lg:font-sans lg:font-semibold lg:not-italic lg:tracking-[-0.025em]">your bank.</em>
               </span>
-              <span className="lg:block lg:whitespace-nowrap">back to the ad </span>
-              <span className="lg:block lg:whitespace-nowrap">that made it.</span>
             </h1>
-            <p className="mt-6 max-w-[420px] text-[16px] leading-[1.6] text-[#6e6e73] lg:mt-5 lg:max-w-[440px] lg:text-[19px] lg:leading-[1.55]">
-              Views and clicks don’t pay the bills. Proova follows each sale from the tap, through the chat, to the money in your account.
+            <p className="mt-6 max-w-[420px] text-[16px] leading-[1.6] text-[#6e6e73] lg:mt-5 lg:max-w-[470px] lg:text-[19px] lg:leading-[1.55]">
+              A click, a WhatsApp chat, a bank transfer. Watch Proova join them into one sale, with nothing guessed.
             </p>
             <div className="mt-9 flex items-center gap-6 lg:mt-8 lg:gap-7">
               <Link href="/waitlist" className="group inline-flex h-11 items-center gap-2 rounded-full bg-[#111] px-5 text-[14px] font-medium text-white transition hover:bg-black lg:h-12 lg:px-6 lg:text-[15px]">
