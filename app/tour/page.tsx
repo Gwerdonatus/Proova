@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play, VolumeX } from "lucide-react";
 import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
+import TraceBurst from "@/components/tour/TraceBurst";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -69,52 +70,6 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
       )}
     >
       {children}
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
-// Desktop ribbon: two strands, no live blur. It draws in once, then drifts on the GPU.
-// ─────────────────────────────────────────────────────────────────────────────
-
-const MAIN_PATH = "M -140 925 C 240 900 520 830 760 715 S 1180 400 1580 250";
-const FAINT_PATH = "M -140 870 C 300 885 640 850 920 755 S 1320 520 1580 430";
-
-function LightRibbon() {
-  return (
-    <div className="tour-ribbon absolute inset-0">
-      <svg className="h-full w-full" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
-        <defs>
-          <linearGradient id="tour-rb-main" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#FF3B30" stopOpacity="0" />
-            <stop offset="0.12" stopColor="#FF3B30" stopOpacity="0.85" />
-            <stop offset="0.3" stopColor="#FFB000" />
-            <stop offset="0.66" stopColor="#2F7BFF" />
-            <stop offset="1" stopColor="#8A2BFF" />
-          </linearGradient>
-          <linearGradient id="tour-rb-faint" x1="0" y1="1" x2="1" y2="0">
-            <stop offset="0" stopColor="#8A2BFF" stopOpacity="0" />
-            <stop offset="0.45" stopColor="#8A2BFF" stopOpacity="0.5" />
-            <stop offset="1" stopColor="#2F7BFF" stopOpacity="0.55" />
-          </linearGradient>
-        </defs>
-        <path className="tour-ribbon-draw" d={FAINT_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-faint)" strokeWidth="16" strokeLinecap="round" />
-        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-main)" strokeWidth="42" strokeLinecap="round" />
-        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.35" transform="translate(0 -9)" />
-      </svg>
-      <style>{`
-        .tour-ribbon { will-change: transform; animation: tourRibbonDrift 16s ease-in-out infinite; }
-        .tour-ribbon-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tourRibbonDraw 1.6s cubic-bezier(.65,0,.35,1) .15s forwards; }
-        @keyframes tourRibbonDraw { to { stroke-dashoffset: 0; } }
-        @keyframes tourRibbonDrift {
-          0%, 100% { transform: translate3d(0, 0, 0); }
-          50% { transform: translate3d(-1.2%, 1.4%, 0); }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .tour-ribbon { animation: none; }
-          .tour-ribbon-draw { animation: none; stroke-dashoffset: 0; }
-        }
-      `}</style>
     </div>
   );
 }
@@ -412,6 +367,7 @@ const FAQS = [
 ];
 
 export default function TourPage() {
+  const traceRef = React.useRef<HTMLElement>(null);
   return (
     <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
       {/* Top bar */}
@@ -433,10 +389,12 @@ export default function TourPage() {
         </div>
       </header>
 
-      {/* Desktop: the ribbon flows out of the hero and fades into the next section */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[max(960px,calc(100vh+140px))] overflow-hidden lg:block">
-        <LightRibbon />
-      </div>
+      {/* Desktop: lines spray in from the right edge at the divider, across the hero and into the trace section */}
+      <TraceBurst
+        anchorRef={traceRef}
+        side="right"
+        className="pointer-events-none absolute right-0 top-0 z-0 hidden h-[max(1800px,calc(100vh+900px))] w-1/2 overflow-hidden lg:block"
+      />
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
@@ -472,7 +430,7 @@ export default function TourPage() {
       </section>
 
       {/* The trace */}
-      <section id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
+      <section ref={traceRef} id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
           <Reveal className="mx-auto max-w-[760px] text-center">
             <Label>The trace</Label>
