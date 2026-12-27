@@ -93,11 +93,8 @@ export default function TraceBurst({
       }
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       grad = ctx.createRadialGradient(ox, oy, 0, ox, oy, R);
-      grad.addColorStop(0, "#ff8a3d");
-      grad.addColorStop(0.22, "#ff7a8a");
-      grad.addColorStop(0.5, "#b05cff");
-      grad.addColorStop(0.8, "rgba(107,77,255,0.85)");
-      grad.addColorStop(1, "rgba(77,91,255,0.25)");
+      const stops: Array<[number, string]> = [[0, "#ff8a3d"], [0.22, "#ff7a8a"], [0.5, "#b05cff"], [0.8, "rgba(107,77,255,0.85)"], [1, "rgba(77,91,255,0.25)"]];
+      for (const [o, c] of stops) grad.addColorStop(o, c);
       if (glowRef.current) {
         glowRef.current.style.left = `${ox}px`;
         glowRef.current.style.top = side === "right" ? `${oy}px` : "";

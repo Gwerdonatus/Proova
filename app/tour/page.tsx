@@ -5,7 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play, VolumeX } from "lucide-react";
 import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
-import TraceBurst from "@/components/tour/TraceBurst";
+import TourDesktop from "./TourDesktop";
+import { FAQS, NEEDS } from "./content";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -87,8 +88,11 @@ function Film() {
     const v = ref.current;
     if (!v) return;
     v.muted = true;
+    // Only the layout on screen loads its video (the other one is display:none).
+    if (!v.offsetParent) return;
     // Respect reduced-motion: no autoplay, the poster stays.
     if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    v.src = PREVIEW_SRC;
     void v.play().catch(() => {});
   }, []);
 
@@ -108,12 +112,10 @@ function Film() {
         <video
           ref={ref}
           className="block aspect-video w-full"
-          src={PREVIEW_SRC}
           poster={VIDEO_POSTER}
-          preload="auto"
+          preload="none"
           muted
           loop
-          autoPlay
           playsInline
           controls={mode === "full"}
         >
@@ -353,23 +355,13 @@ function MonthBar() {
 
 // ─────────────────────────────────────────────────────────────────────────────
 
-const NEEDS = [
-  ["A link to share", "In an ad, a post, a bio or a creator’s caption. No website needed."],
-  ["Your bank details", "Saved once, included in every payment request you send."],
-  ["A statement export", "CSV, Excel or PDF from your banking app. No bank login, ever."],
-];
-
-const FAQS = [
-  ["Will my customers really add the code?", "On WhatsApp it’s already in their first message, and your payment request asks for it so you can confirm their order fast. Proova shows how many sales carried a code each month, so you know how complete the picture is."],
-  ["How is this different from my ads dashboard?", "Ad dashboards stop at the click. Proova starts from the money in your account and works back to the ad that brought it."],
-  ["Do I need a website?", "No. A Proova link can open a WhatsApp chat with you directly, or send people to your store if you have one."],
-  ["Where is Proova available?", "For sellers in Nigeria, the US, the UK and the eurozone, each account in its own currency. Nothing is converted. Everywhere else, join the waitlist."],
-];
-
 export default function TourPage() {
-  const traceRef = React.useRef<HTMLElement>(null);
   return (
-    <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
+    <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased lg:bg-white">
+      {/* Desktop has its own layout. Everything below it is the phone and tablet layout. */}
+      <TourDesktop />
+
+      <div className="lg:hidden" style={{ fontFamily: SANS }}>
       {/* Top bar */}
       <header className="sticky top-0 z-40 bg-[#fbfbfa]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-5 sm:px-8">
@@ -388,13 +380,6 @@ export default function TourPage() {
           </Link>
         </div>
       </header>
-
-      {/* Desktop: lines spray in from the right edge at the divider, across the hero and into the trace section */}
-      <TraceBurst
-        anchorRef={traceRef}
-        side="right"
-        className="pointer-events-none absolute right-0 top-0 z-0 hidden h-[max(1800px,calc(100vh+900px))] w-1/2 overflow-hidden lg:block"
-      />
 
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
@@ -430,7 +415,7 @@ export default function TourPage() {
       </section>
 
       {/* The trace */}
-      <section ref={traceRef} id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
+      <section id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
         <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
           <Reveal className="mx-auto max-w-[760px] text-center">
             <Label>The trace</Label>
@@ -550,6 +535,7 @@ export default function TourPage() {
           </Reveal>
         </div>
       </section>
+      </div>
     </main>
   );
 }
