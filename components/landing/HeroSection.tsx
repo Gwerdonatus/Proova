@@ -49,7 +49,7 @@ export function HeroSection({
             <div className="max-w-[720px]">
               {/* Top badge */}
               <div className="inline-flex items-center rounded-full border border-black/10 bg-white/80 px-4 py-1.5 text-[11px] font-medium text-gray-700 shadow-soft backdrop-blur sm:text-xs">
-                Track ads + influencers → confirm real revenue
+                See which posts and ads actually made you money
               </div>
 
               {/* ================= MOBILE HERO ================= */}
@@ -65,7 +65,7 @@ export function HeroSection({
                   <div className="relative">
                     {/* eyebrow */}
                     <div className="inline-flex items-center rounded-full border border-[#8A2BFF]/15 bg-[#8A2BFF]/6 px-3 py-1 text-[11px] font-semibold text-gray-700">
-                      Revenue proof for modern commerce
+                      Every sale, traced
                     </div>
 
                     {/* headline */}
@@ -78,23 +78,23 @@ export function HeroSection({
 
                     {/* copy */}
                     <p className="mt-3 max-w-[32ch] text-[14px] leading-relaxed text-gray-600">
-                      Proova tracks the click, keeps the reference, and helps you
-                      reconcile real payments — even when the sale moves into
-                      WhatsApp or bank transfer.
+                      Proova gives every click its own reference code, then
+                      matches real payments back to it, even when the sale
+                      closes in WhatsApp or a bank transfer.
                     </p>
 
                     {/* mini stats */}
                     <div className="mt-5 grid grid-cols-3 gap-2">
-                      <MiniStat label="Track clicks" value="Source" />
-                      <MiniStat label="Group campaigns" value="Campaign" />
-                      <MiniStat label="Measure sellers" value="Influencer" />
+                      <MiniStat label="Make a link" value="1. Share" />
+                      <MiniStat label="Import statement" value="2. Upload" />
+                      <MiniStat label="See what sold" value="3. Trace" />
                     </div>
 
                     {/* feature chips */}
                     <div className="mt-4 flex flex-wrap gap-2">
-                      <ProofChip>Server-side capture</ProofChip>
-                      <ProofChip>Pending → Confirmed</ProofChip>
-                      <ProofChip>CSV reconciliation</ProofChip>
+                      <ProofChip>Reference-code matching</ProofChip>
+                      <ProofChip>CSV, Excel or PDF statements</ProofChip>
+                      <ProofChip>Never guessed</ProofChip>
                     </div>
 
                     {/* CTA row */}
@@ -120,10 +120,10 @@ export function HeroSection({
                     <div className="mt-4 flex items-center justify-between rounded-2xl border border-black/8 bg-white/70 px-3 py-3">
                       <div>
                         <div className="text-[12px] font-semibold text-gray-900">
-                          Online + offline attribution
+                          Traced vs not traced yet
                         </div>
                         <div className="mt-0.5 text-[11px] text-gray-500">
-                          Built for payments that do not finish on-site
+                          If we can’t prove it, we don’t count it
                         </div>
                       </div>
                       <div className="ml-3 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10px] font-semibold text-emerald-700">
@@ -137,23 +137,49 @@ export function HeroSection({
               {/* ================= DESKTOP / TABLET ================= */}
               <div className="hidden sm:block">
                 <h1 className="mt-4 text-balance text-[32px] font-semibold leading-[1.08] tracking-tight text-gray-900 sm:text-[40px] md:text-[48px] lg:text-[52px]">
-                  Know exactly where your revenue came from — even when the sale
+                  Know exactly where your revenue came from, even when the sale
                   happens offline.
                 </h1>
 
                 <p className="mt-4 max-w-[640px] text-pretty text-[15px] leading-relaxed text-gray-600 sm:text-[16px]">
-                  Proova tracks clicks from ads and influencers, then reconciles
-                  real payments (online + bank/CSV). See what actually made money
-                  across{" "}
+                  Proova tracks clicks from your ads and posts, then matches real
+                  payments (online + bank statement). Every sale is either traced
+                  to its source or clearly marked as not traced yet, in{" "}
                   <span className="font-medium text-gray-900">
-                    USD, EUR, GBP, NGN, ZAR, and KES.
+                    NGN, USD, GBP or EUR
                   </span>
+                  , shown natively, never converted.
                 </p>
 
                 <div className="mt-6 flex flex-wrap gap-2">
-                  <ProofChip>Server-side click capture</ProofChip>
-                  <ProofChip>Revenue proof (pending → confirmed)</ProofChip>
-                  <ProofChip>Transfer reconciliation via CSV</ProofChip>
+                  <ProofChip>A unique reference code per click</ProofChip>
+                  <ProofChip>Bank statement import (CSV, Excel, PDF)</ProofChip>
+                  <ProofChip>Paystack payments traced automatically</ProofChip>
+                  <ProofChip>Traced vs not traced yet</ProofChip>
+                </div>
+
+                <div className="mt-7 flex flex-wrap items-center gap-4">
+                  <button
+                    type="button"
+                    onClick={onJoinWaitlist}
+                    className="inline-flex items-center justify-center rounded-full bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition hover:opacity-95 active:scale-[0.99]"
+                  >
+                    Join the waitlist
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onWatchDemo}
+                    className="text-sm text-gray-700 underline underline-offset-4 hover:text-gray-900"
+                  >
+                    See how it works
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onViewPricing}
+                    className="text-sm text-gray-700 underline underline-offset-4 hover:text-gray-900"
+                  >
+                    Pricing
+                  </button>
                 </div>
               </div>
             </div>

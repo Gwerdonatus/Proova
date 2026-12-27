@@ -27,7 +27,7 @@ export default function LandingPage() {
       <HeroSection
         onJoinWaitlist={goWaitlist}
         onWatchDemo={goTour}
-        onViewPricing={goWaitlist}
+        onViewPricing={() => (window.location.href = "/pricing")}
       />
 
       {/* How Proova Works */}

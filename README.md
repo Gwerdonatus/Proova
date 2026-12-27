@@ -1,11 +1,11 @@
-# Proova Waitlist (Premium)
+# Proova website
 
 A Next.js (App Router) landing page for Proova with:
 
-- Premium marketing sections (Hero → Demo → How it works → Pricing → Waitlist)
-- Two signup intents:
-  - **Waitlist** → stores the lead and redirects to `/thanks`
-  - **Founding member** → stores the lead, then opens checkout (**Paystack for Africa**, **Stripe for Global**)
+- Marketing pages: Home, Tour, Pricing, Trust
+- `/waitlist`: one card, styled like the Proova app signup, with two intents:
+  - **Free waitlist**: stores the lead and redirects to `/thanks`
+  - **Founder access**: stores the lead, then opens checkout (**Paystack** for Nigeria, **Paddle** everywhere else)
 
 ## Run locally
 
@@ -27,24 +27,13 @@ Copy `.env.example` → `.env.local` and fill what you need.
 If set, the app will POST every lead (waitlist + founder) to your webhook endpoint.
 If not set, leads are logged to the server console (Vercel logs work too).
 
-### Stripe (Global checkout)
+### Checkout
 
-- `STRIPE_SECRET_KEY`
-- `STRIPE_PRICE_GLOBAL`
-- `STRIPE_PRICE_AFRICA` (optional if you also want Africa to use Stripe)
+- Paystack (Nigeria, ₦79,000 / year): `PAYSTACK_SECRET_KEY`
+- Paddle (Africa ex-NG $99 / year, Global $149 / year): `PADDLE_API_KEY`, `PADDLE_PRICE_AFRICA_USD`,
+  `PADDLE_PRICE_GLOBAL_USD`, `NEXT_PUBLIC_PADDLE_CLIENT_TOKEN`, `NEXT_PUBLIC_PADDLE_ENV`
 
-This project creates a **Stripe Checkout subscription session** at:
-`POST /api/stripe/checkout`
-
-### Paystack (Africa checkout)
-
-- `PAYSTACK_SECRET_KEY`
-- `PAYSTACK_AMOUNT_KOBO` (default `7900000` = ₦79,000.00)
-
-This project initializes Paystack at:
-`POST /api/paystack/initialize`
-
-> You can swap amount / currency / metadata however you like — the route is intentionally simple.
+Displayed prices live in `app/pricing/page.tsx` and `app/waitlist/page.tsx`; keep them in sync.
 
 ## Deploy (Vercel)
 
