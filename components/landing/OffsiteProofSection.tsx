@@ -1,18 +1,16 @@
 "use client";
 
 import * as React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { ArrowDown, ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check } from "lucide-react";
+import { PlatformIcon, PLATFORMS } from "@/components/landing/PlatformIcon";
 
 /*
- * Why it matters. Shown, not argued: the same bank statement before and after Proova,
- * three decisions clean numbers change, and who it is for. The "how" lives in the
- * section above, so it is not repeated here. Demo shop data only.
+ * Why Proova: shown with the real app. The images are the app's own screens
+ * (Overview → Top influencers / Top platforms, Revenue → Traced revenue) from a demo
+ * shop. The "how" lives in the section above, so it is not repeated here.
  */
-
-const GRADIENT = "linear-gradient(90deg,#ff8a3d,#ff5f8f 35%,#b05cff 68%,#4d5bff)";
-const GRADIENT_V = "linear-gradient(180deg,#ff8a3d,#ff5f8f 35%,#b05cff 68%,#4d5bff)";
-const MONO = 'ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace';
 
 function cx(...c: Array<string | false | null | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -32,7 +30,7 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
           io.disconnect();
         }
       },
-      { rootMargin: "0px 0px -12% 0px" }
+      { rootMargin: "0px 0px -10% 0px" }
     );
     io.observe(el);
     return () => io.disconnect();
@@ -40,7 +38,7 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
   return (
     <div
       ref={ref}
-      className={cx("transition-all duration-700 ease-out", on ? "translate-y-0 opacity-100" : "translate-y-5 opacity-0", className)}
+      className={cx("transition-all duration-700 ease-out", on ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0", className)}
       style={{ transitionDelay: `${delay}ms` }}
     >
       {children}
@@ -48,262 +46,188 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
   );
 }
 
-/** The thread that runs down the section, joining one part to the next. */
-function Thread({ label }: { label: string }) {
+function Pill({ children }: { children: React.ReactNode }) {
   return (
-    <div className="flex flex-col items-center py-6 sm:py-8" aria-hidden>
-      <span className="h-12 w-[2px] rounded-full opacity-70" style={{ background: GRADIENT_V }} />
-      <span className="mt-2 rounded-full border border-black/8 bg-white px-3 py-1 text-[10.5px] uppercase tracking-[0.14em] text-app-muted" style={{ fontFamily: MONO }}>
-        {label}
-      </span>
-    </div>
-  );
-}
-
-function Eyebrow({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="text-[11px] uppercase tracking-[0.16em] text-black/45" style={{ fontFamily: MONO }}>
+    <div className="inline-flex items-center rounded-full border border-black/8 bg-white/72 px-3 py-1 text-[11px] font-semibold text-app-muted backdrop-blur">
       {children}
     </div>
   );
 }
 
-// ── 1. The same statement, before and after ──────────────────────────────────
+function Points({ items }: { items: Array<[string, string]> }) {
+  return (
+    <ul className="mt-6 space-y-4">
+      {items.map(([t, d]) => (
+        <li key={t} className="flex gap-3">
+          <span className="mt-0.5 grid h-5 w-5 shrink-0 place-items-center rounded-full bg-app-ink text-white">
+            <Check className="h-3 w-3" strokeWidth={3} />
+          </span>
+          <div>
+            <div className="text-[15px] font-semibold text-app-ink">{t}</div>
+            <div className="mt-0.5 text-[14px] leading-relaxed text-app-muted">{d}</div>
+          </div>
+        </li>
+      ))}
+    </ul>
+  );
+}
 
-type Row = { name: string; amount: string; out?: boolean; tag: string; tone: "known" | "refund" | "open" };
+/** A real app screen, framed like a card on the page. */
+function Screen({ src, alt, w, h, className, sizes = "(min-width: 768px) 470px, 100vw" }: { src: string; alt: string; w: number; h: number; className?: string; sizes?: string }) {
+  return (
+    <div className={cx("overflow-hidden rounded-[22px] border border-black/8 bg-white shadow-[0_24px_60px_-28px_rgba(15,23,42,0.28)]", className)}>
+      <Image src={src} alt={alt} width={w} height={h} sizes={sizes} className="block h-auto w-full" />
+    </div>
+  );
+}
 
-const ROWS: Row[] = [
-  { name: "TRF FRM CHIDINMA O", amount: "₦45,000", tag: "TikTok · Tolu", tone: "known" },
-  { name: "TRF FRM EMEKA N", amount: "₦18,000", tag: "Instagram", tone: "known" },
-  { name: "REFUND TO KUNLE A", amount: "−₦12,000", out: true, tag: "Refund · off TikTok", tone: "refund" },
-  { name: "TRF FRM BISI A", amount: "₦26,000", tag: "WhatsApp · Chioma", tone: "known" },
-  { name: "TRF FRM ADE K", amount: "₦30,000", tag: "Not traced yet", tone: "open" },
+const CREATORS = [
+  { name: "Tolu", handle: "@tolu.glam", platform: "TikTok" },
+  { name: "Bisi", handle: "@bisi.snaps", platform: "Snapchat" },
+  { name: "Chioma", handle: "@chiomabeats", platform: "Instagram" },
 ];
 
-function Statement({ after }: { after?: boolean }) {
-  return (
-    <div
-      className={cx(
-        "relative h-full overflow-hidden rounded-[28px] border bg-white p-5 sm:p-6",
-        after ? "border-black/10 shadow-[0_30px_70px_-30px_rgba(77,91,255,0.35)]" : "border-black/8 shadow-[0_10px_30px_-20px_rgba(15,23,42,0.2)]"
-      )}
-    >
-      {after ? <div className="absolute inset-x-0 top-0 h-[3px]" style={{ background: GRADIENT }} /> : null}
-      <div className="flex items-center justify-between">
-        <Eyebrow>{after ? "With Proova" : "Your statement today"}</Eyebrow>
-        <span className="text-[11px] text-black/40" style={{ fontFamily: MONO }}>
-          December
-        </span>
-      </div>
-
-      <div className="mt-4 divide-y divide-black/[0.06]">
-        {ROWS.map((r) => (
-          <div key={r.name} className="flex items-center justify-between gap-3 py-2.5">
-            <div className="min-w-0">
-              <div className="truncate text-[12.5px] text-app-ink" style={{ fontFamily: MONO }}>
-                {r.name}
-              </div>
-            </div>
-            <div className="flex shrink-0 items-center gap-2.5">
-              <span className={cx("text-[13px] font-semibold tabular-nums", r.out ? "text-[#b42318]" : "text-app-ink")}>{r.amount}</span>
-              {after ? (
-                <span
-                  className={cx(
-                    "w-[128px] truncate rounded-full px-2.5 py-1 text-center text-[11px] font-medium",
-                    r.tone === "known" && "bg-[#ecfdf3] text-[#15803d]",
-                    r.tone === "refund" && "bg-[#fff1f0] text-[#b42318]",
-                    r.tone === "open" && "bg-black/[0.05] text-black/55"
-                  )}
-                >
-                  {r.tag}
-                </span>
-              ) : (
-                <span className="w-[128px] rounded-full border border-dashed border-black/15 px-2.5 py-1 text-center text-[11px] text-black/35">Which post?</span>
-              )}
-            </div>
-          </div>
-        ))}
-      </div>
-
-      <div className="mt-4 rounded-2xl bg-[#f6f6f6] px-4 py-3 text-[13px] leading-snug text-app-muted">
-        {after ? (
-          <>
-            <span className="font-semibold text-app-ink">Every naira has a source,</span> or is honestly marked as not traced yet. Refunds come off the
-            channel that sold.
-          </>
-        ) : (
-          <>
-            <span className="font-semibold text-app-ink">The money arrived.</span> The reason it came didn’t. The click was on TikTok, the sale closed in
-            WhatsApp, the payment was a transfer.
-          </>
-        )}
-      </div>
-    </div>
-  );
-}
-
-// ── 2. What clean numbers change ─────────────────────────────────────────────
-
-function Bar({ label, value, pct, strong, sub }: { label: string; value: string; pct: number; strong?: boolean; sub?: string }) {
-  return (
-    <div>
-      <div className="flex items-baseline justify-between text-[12.5px]">
-        <span className={strong ? "font-medium text-app-ink" : "text-app-muted"}>{label}</span>
-        <span className={cx("tabular-nums", strong ? "font-semibold text-app-ink" : "text-app-muted")}>{value}</span>
-      </div>
-      <div className="mt-1.5 h-2 overflow-hidden rounded-full bg-black/[0.05]">
-        <div className="h-full rounded-full" style={{ width: `${pct}%`, background: strong ? GRADIENT : "rgba(0,0,0,0.18)" }} />
-      </div>
-      {sub ? <div className="mt-1 text-[11px] text-black/40">{sub}</div> : null}
-    </div>
-  );
-}
-
-function Tile({ k, title, line, children }: { k: string; title: string; line: string; children: React.ReactNode }) {
-  return (
-    <div className="flex h-full flex-col rounded-[28px] border border-black/8 bg-white p-5 shadow-[0_10px_30px_-22px_rgba(15,23,42,0.25)] sm:p-6">
-      <div className="rounded-[20px] bg-[#f7f7f7] p-4">{children}</div>
-      <div className="mt-5 flex items-center gap-2.5">
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-black text-[11px] text-white" style={{ fontFamily: MONO }}>
-          {k}
-        </span>
-        <h3 className="text-[17px] font-semibold tracking-tight text-app-ink">{title}</h3>
-      </div>
-      <p className="mt-2 text-[14px] leading-[1.55] text-app-muted">{line}</p>
-    </div>
-  );
-}
-
-function Donut({ pct }: { pct: number }) {
-  const r = 30;
-  const c = 2 * Math.PI * r;
-  return (
-    <svg viewBox="0 0 80 80" className="h-[84px] w-[84px] -rotate-90">
-      <defs>
-        <linearGradient id="why-donut" x1="0" x2="1" y1="0" y2="1">
-          <stop offset="0" stopColor="#ff8a3d" />
-          <stop offset="0.4" stopColor="#ff5f8f" />
-          <stop offset="0.75" stopColor="#b05cff" />
-          <stop offset="1" stopColor="#4d5bff" />
-        </linearGradient>
-      </defs>
-      <circle cx="40" cy="40" r={r} fill="none" stroke="rgba(0,0,0,0.07)" strokeWidth="9" />
-      <circle cx="40" cy="40" r={r} fill="none" stroke="url(#why-donut)" strokeWidth="9" strokeLinecap="round" strokeDasharray={`${(c * pct) / 100} ${c}`} />
-    </svg>
-  );
-}
-
-// ── Section ──────────────────────────────────────────────────────────────────
-
-const FOR_YOU = ["You pay for ads or creators", "Buyers finish in WhatsApp or DMs", "Many pay by bank transfer", "You can’t say which post sold"];
+const FOR_YOU = [
+  "You pay influencers or run ads",
+  "Buyers finish the sale in WhatsApp or DMs",
+  "Many pay by bank transfer",
+  "You can’t say which post sold",
+];
 
 export function OffsiteProofSection() {
   return (
-    <section id="why" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-6 sm:px-6 lg:px-8">
-      {/* Heading */}
-      <Reveal className="mx-auto max-w-3xl text-center">
-        <div className="inline-flex items-center rounded-full border border-black/8 bg-white/72 px-3 py-1 text-[11px] font-semibold text-app-muted backdrop-blur">
-          Why it matters
-        </div>
-        <h2 className="mt-4 text-3xl font-semibold tracking-tight text-app-ink md:text-[44px] md:leading-[1.08]">
-          Clicks are easy to count.
-          <br />
-          Sales aren’t.
+    <section id="why" className="mx-auto max-w-6xl scroll-mt-20 px-4 pb-16 pt-4 sm:px-6 lg:px-8">
+      {/* Heading + the platforms Proova links work on */}
+      <Reveal className="max-w-3xl">
+        <Pill>Why Proova</Pill>
+        <h2 className="mt-3 text-2xl font-semibold tracking-tight text-app-ink md:text-[40px] md:leading-[1.1]">
+          Know which creator and which platform actually sold.
         </h2>
-        <p className="mx-auto mt-4 max-w-xl text-[15px] leading-relaxed text-app-muted md:text-base">
-          When a sale moves from a post to WhatsApp to a transfer, the money arrives without its story.
+        <p className="mt-3 max-w-2xl text-sm leading-relaxed text-app-muted md:text-base">
+          Likes and views don’t pay the bills. Proova shows the money each influencer and each platform brought in, even when the sale closes in WhatsApp
+          and the buyer pays by transfer.
         </p>
       </Reveal>
 
-      {/* 1 — before / after */}
-      <div className="mt-10 grid items-stretch gap-4 md:mt-14 md:grid-cols-[1fr_auto_1fr] md:gap-5">
-        <Reveal className="h-full">
-          <Statement />
-        </Reveal>
-        <div className="flex items-center justify-center" aria-hidden>
-          <span className="grid h-11 w-11 place-items-center rounded-full text-white shadow-[0_10px_30px_-8px_rgba(176,92,255,0.6)]" style={{ background: GRADIENT }}>
-            <ArrowRight className="hidden h-5 w-5 md:block" />
-            <ArrowDown className="h-5 w-5 md:hidden" />
-          </span>
+      <Reveal className="mt-7" delay={80}>
+        <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
+          <span className="text-[12px] font-medium text-app-muted">Links for</span>
+          {PLATFORMS.map((p) => (
+            <span key={p} className="inline-flex items-center gap-2 text-[13px] font-medium text-app-ink">
+              <PlatformIcon name={p} size={26} />
+              {p}
+            </span>
+          ))}
         </div>
-        <Reveal className="h-full" delay={120}>
-          <Statement after />
+      </Reveal>
+
+      {/* 1 — influencers */}
+      <div className="mt-14 grid items-center gap-10 md:mt-20 md:grid-cols-2 md:gap-14">
+        <Reveal>
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-app-muted">Influencer marketing</div>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-app-ink md:text-[28px] md:leading-[1.2]">Pay creators for the sales they bring</h3>
+          <Points
+            items={[
+              ["Each creator gets their own link", "Add them once, then use their link on every post, story or bio."],
+              ["See the money each one brings", "Ranked by payments that carry their code, not by views or screenshots."],
+              ["Settle payouts with proof", "Show a creator exactly which payments came from their post."],
+            ]}
+          />
+        </Reveal>
+
+        <Reveal delay={120}>
+          <div className="relative mx-auto max-w-[470px]">
+            <div className="mb-3 flex flex-wrap gap-2">
+              {CREATORS.map((c) => (
+                <div key={c.handle} className="flex items-center gap-2 rounded-full border border-black/8 bg-white py-1.5 pl-1.5 pr-3.5 shadow-[0_6px_18px_-12px_rgba(15,23,42,0.3)]">
+                  <PlatformIcon name={c.platform} size={22} />
+                  <span className="text-[13px] font-medium text-app-ink">{c.handle}</span>
+                </div>
+              ))}
+            </div>
+            <Screen src="/home/app-top-influencers.png" alt="Proova’s Top influencers card: Tolu ₦165,000, Bisi ₦64,000, Chioma ₦52,000" w={940} h={596} />
+          </div>
         </Reveal>
       </div>
 
-      <Thread label="So you can" />
-
-      {/* 2 — what clean numbers change */}
-      <div className="-mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:-mx-6 sm:px-6 md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 [&::-webkit-scrollbar]:hidden">
-        <Reveal className="h-full w-[84%] shrink-0 snap-center md:w-auto">
-          <Tile k="1" title="Pay creators for sales" line="The creator with the most views isn’t always the one who sells.">
-            <div className="space-y-3.5">
-              <Bar label="Chioma" value="₦52,000" pct={31} sub="120K views" />
-              <Bar label="Tolu" value="₦165,000" pct={100} strong sub="38K views" />
-            </div>
-          </Tile>
+      {/* 2 — platforms */}
+      <div className="mt-16 grid items-center gap-10 md:mt-24 md:grid-cols-2 md:gap-14">
+        <Reveal className="md:order-2">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-app-muted">Platforms</div>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-app-ink md:text-[28px] md:leading-[1.2]">Spend where the money comes from</h3>
+          <Points
+            items={[
+              ["One link per platform or post", "TikTok, Instagram, Snapchat, Facebook, YouTube or WhatsApp."],
+              ["Ranked by money, not clicks", "Only payments that landed in your account count."],
+              ["Move budget with confidence", "Put more behind the platform that sells, cut the one that only gets views."],
+            ]}
+          />
         </Reveal>
-        <Reveal className="h-full w-[84%] shrink-0 snap-center md:w-auto" delay={100}>
-          <Tile k="2" title="Put budget where it sells" line="See which channel brings money, not just traffic, before you spend more.">
-            <div className="space-y-3">
-              <Bar label="TikTok" value="₦177,500" pct={100} strong />
-              <Bar label="Instagram" value="₦52,000" pct={29} />
-              <Bar label="WhatsApp" value="₦39,000" pct={22} />
-            </div>
-          </Tile>
-        </Reveal>
-        <Reveal className="h-full w-[84%] shrink-0 snap-center md:w-auto" delay={200}>
-          <Tile k="3" title="Report numbers you can defend" line="Traced and not traced, kept apart. Refunds taken off. Nothing guessed.">
-            <div className="flex items-center gap-4">
-              <div className="relative">
-                <Donut pct={79} />
-                <span className="absolute inset-0 grid place-items-center text-[15px] font-semibold text-app-ink">79%</span>
-              </div>
-              <div className="space-y-1.5 text-[12.5px]">
-                <div className="text-app-muted">Net revenue</div>
-                <div className="text-[20px] font-semibold tracking-tight text-app-ink">₦313,000</div>
-                <div className="text-[11px] text-black/45">79% traced · refunds off</div>
-              </div>
-            </div>
-          </Tile>
+        <Reveal className="md:order-1" delay={120}>
+          <div className="mx-auto max-w-[470px]">
+            <Screen src="/home/app-top-platforms.png" alt="Proova’s Top platforms card: TikTok ₦177,500, Snapchat ₦64,000, Instagram ₦52,000, WhatsApp ₦39,000" w={940} h={740} />
+          </div>
         </Reveal>
       </div>
 
-      <p className="mt-3 text-center text-[11px] uppercase tracking-[0.14em] text-black/40 md:hidden" style={{ fontFamily: MONO }}>
-        Swipe →
-      </p>
-
-      <Thread label="Is this you?" />
-
-      {/* 3 — who it is for, and the next step */}
-      <Reveal>
-        <div className="relative overflow-hidden rounded-[32px] bg-[#0b0b0c] p-6 text-white sm:p-10">
-          <div className="pointer-events-none absolute -right-24 -top-24 h-72 w-72 rounded-full opacity-40 blur-3xl" style={{ background: GRADIENT }} />
-          <div className="relative grid gap-8 md:grid-cols-[1.1fr_1fr] md:items-center md:gap-12">
-            <div>
-              <ul className="grid gap-2.5 sm:grid-cols-2">
-                {FOR_YOU.map((t) => (
-                  <li key={t} className="flex items-center gap-2.5 rounded-2xl border border-white/10 bg-white/[0.04] px-3.5 py-3 text-[14px] text-white/90">
-                    <span className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-white text-black">
-                      <Check className="h-3 w-3" strokeWidth={3} />
-                    </span>
-                    {t}
-                  </li>
-                ))}
-              </ul>
+      {/* 3 — the real payments table */}
+      <Reveal className="mt-16 md:mt-24">
+        <div className="max-w-3xl">
+          <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-app-muted">Every payment</div>
+          <h3 className="mt-2 text-xl font-semibold tracking-tight text-app-ink md:text-[28px] md:leading-[1.2]">Each transfer, with where it came from</h3>
+          <p className="mt-2 text-[14px] leading-relaxed text-app-muted md:text-[15px]">
+            Upload your bank statement and Proova matches each payment’s reference to the post, platform and creator behind it.
+          </p>
+        </div>
+        <div className="-mx-4 mt-6 overflow-x-auto px-4 pb-2 [scrollbar-width:none] sm:mx-0 sm:px-0 [&::-webkit-scrollbar]:hidden">
+          <Screen
+            src="/home/app-traced-revenue.png"
+            alt="Proova’s Traced revenue table: ₦28,000 from Snapchat via Bisi, ₦45,000 from TikTok via Tolu, ₦9,500 from Instagram via Chioma"
+            w={1928}
+            h={674}
+            className="min-w-[680px]"
+            sizes="(min-width: 1152px) 1088px, 100vw"
+          />
+        </div>
+        <div className="mt-5 grid gap-3 sm:grid-cols-3">
+          {[
+            ["Matched by reference", "Not by guesswork or last click."],
+            ["Refunds come off", "Your net revenue is the real total."],
+            ["No code? Not traced yet", "Kept apart, never credited to anyone."],
+          ].map(([t, d]) => (
+            <div key={t} className="rounded-2xl border border-black/8 bg-white px-4 py-3.5">
+              <div className="text-[14px] font-semibold text-app-ink">{t}</div>
+              <div className="mt-0.5 text-[13px] text-app-muted">{d}</div>
             </div>
-            <div>
-              <h3 className="text-2xl font-semibold tracking-tight md:text-[30px] md:leading-[1.15]">Then Proova is built for you. Join early.</h3>
-              <p className="mt-3 text-[15px] leading-relaxed text-white/60">We’re shaping it with the first sellers, on their real sales. You talk to the founder, not a help desk.</p>
-              <div className="mt-6 flex flex-wrap items-center gap-4">
-                <Link
-                  href="/waitlist"
-                  className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-[14px] font-semibold text-black transition hover:bg-white/90"
-                >
-                  Join the waitlist <ArrowRight className="h-4 w-4" />
-                </Link>
-                <span className="text-[12.5px] text-white/45">Free to join · Early access</span>
-              </div>
+          ))}
+        </div>
+      </Reveal>
+
+      {/* 4 — who it is for */}
+      <Reveal className="mt-16 md:mt-24">
+        <div className="grid gap-8 rounded-[28px] border border-black/8 bg-white p-6 shadow-[0_24px_60px_-34px_rgba(15,23,42,0.3)] sm:p-10 md:grid-cols-[1.15fr_1fr] md:items-center md:gap-12">
+          <div>
+            <div className="text-[12px] font-semibold uppercase tracking-[0.14em] text-app-muted">Is this you?</div>
+            <ul className="mt-4 grid gap-2.5 sm:grid-cols-2">
+              {FOR_YOU.map((t) => (
+                <li key={t} className="flex items-center gap-2.5 rounded-2xl bg-[#f6f6f6] px-3.5 py-3 text-[14px] text-app-ink">
+                  <Check className="h-4 w-4 shrink-0 text-app-ink" strokeWidth={2.5} />
+                  {t}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <h3 className="text-2xl font-semibold tracking-tight text-app-ink md:text-[30px] md:leading-[1.15]">Then Proova is built for you.</h3>
+            <p className="mt-3 text-[15px] leading-relaxed text-app-muted">Early sellers shape it with us, on their real sales, and talk straight to the founder.</p>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <Link
+                href="/waitlist"
+                className="inline-flex items-center gap-2 rounded-full bg-app-ink px-5 py-3 text-[14px] font-semibold text-white transition hover:opacity-90"
+              >
+                Join the waitlist <ArrowRight className="h-4 w-4" />
+              </Link>
+              <span className="text-[12.5px] text-app-muted">Free to join · Early access</span>
             </div>
           </div>
         </div>
