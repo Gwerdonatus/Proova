@@ -13,7 +13,7 @@ export function HeroSection({
   return (
     <section className="relative z-10">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-6 lg:px-8">
-        <div className="pb-[310px] pt-10 sm:pt-16 md:pb-16 md:pt-24 lg:pb-20 lg:pt-28">
+        <div className="pb-[310px] pt-10 sm:pt-16 md:pb-24 md:pt-24 lg:pb-32 lg:pt-28">
           <div className="max-w-[560px]">
             <h1 className="text-balance text-[44px] font-semibold leading-[1.04] tracking-[-0.045em] text-app-ink sm:text-[60px] lg:text-[72px]">
               Know what actually{" "}
