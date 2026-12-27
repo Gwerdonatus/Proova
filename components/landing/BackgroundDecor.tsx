@@ -29,21 +29,12 @@ const C = {
 };
 const first = (v: string) => v.split(";")[0].trim();
 
-function Label({ href, offset, size, children }: { href: string; offset: string; size: number; children: string }) {
-  return (
-    <text className="ribbon-label" fill="#fff" fontSize={size} fontWeight={600} letterSpacing="0.02em" dominantBaseline="central">
-      <textPath href={href} startOffset={offset}>{children}</textPath>
-    </text>
-  );
-}
 
 /**
- * The brand ribbons. Each ribbon is a sales channel; with `labels`, its name is written along it.
- * `id` keeps gradient and path ids unique when the drawing appears twice on a page.
+ * The brand ribbons. `id` keeps gradient ids unique if the drawing appears more than once on a page.
  */
-export function Ribbons({ id, labels = false, className, viewBox = "0 0 1200 800", preserveAspectRatio = "none" }: {
+export function Ribbons({ id, className, viewBox = "0 0 1200 800", preserveAspectRatio = "none" }: {
   id: string;
-  labels?: boolean;
   className?: string;
   viewBox?: string;
   preserveAspectRatio?: string;
@@ -85,22 +76,15 @@ export function Ribbons({ id, labels = false, className, viewBox = "0 0 1200 800
         <animate attributeName="d" dur={B.dur} values={B.hi} {...SPLINE} />
       </path>
 
-      <path id={g("pc")} className="ribbon-draw" pathLength={1} d={first(C.values)} fill="none" stroke={`url(#${g("c")})`} strokeWidth={labels ? 30 : 18} strokeLinecap="round" opacity="0.9">
+      <path id={g("pc")} className="ribbon-draw" pathLength={1} d={first(C.values)} fill="none" stroke={`url(#${g("c")})`} strokeWidth="18" strokeLinecap="round" opacity="0.9">
         <animate attributeName="d" dur={C.dur} values={C.values} {...SPLINE} />
       </path>
 
-      {labels && (
-        <>
-          <Label href={`#${g("pa")}`} offset="27%" size={22}>TikTok</Label>
-          <Label href={`#${g("pb")}`} offset="22%" size={21}>Instagram</Label>
-          <Label href={`#${g("pc")}`} offset="36%" size={17}>WhatsApp</Label>
-        </>
-      )}
     </svg>
   );
 }
 
-/** Desktop: the ribbons float on the right of the hero. Below lg the hero draws its own, in the flow. */
+/** Desktop only: the ribbons float on the right of the hero. Mobile uses MobileGlow instead. */
 export function BackgroundDecor() {
   return (
     <div className="pointer-events-none absolute inset-0 z-0 hidden overflow-hidden lg:block">

@@ -29,40 +29,29 @@ a { color: inherit; }
   outline: none;
 }
 
-/* Hero ribbons: draw in once on load, then the channel labels fade in. */
+/* Desktop hero ribbons: draw in once on load. */
 .ribbon-draw {
   stroke-dasharray: 1 1;
   stroke-dashoffset: 1;
   animation: ribbon-draw 1.4s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
 }
-.ribbon-label {
-  opacity: 0;
-  animation: ribbon-fade 0.6s ease 1.3s forwards;
-}
 @keyframes ribbon-draw { to { stroke-dashoffset: 0; } }
-@keyframes ribbon-fade { to { opacity: 0.95; } }
 
 @media (prefers-reduced-motion: reduce) {
   .ribbon-draw { animation: none; stroke-dashoffset: 0; }
-  .ribbon-label { animation: none; opacity: 0.95; }
   svg animate { display: none; }
 }
 
-/* Mobile ribbons: a slow, slight drift so they feel alive. */
-.ribbon-sway-a { animation: ribbon-sway 9s ease-in-out infinite alternate; }
-.ribbon-sway-b { animation: ribbon-sway 11s ease-in-out -3s infinite alternate; }
-.ribbon-sway-c { animation: ribbon-sway 13s ease-in-out -6s infinite alternate; }
-@keyframes ribbon-sway { from { transform: translate(0, -5px); } to { transform: translate(-4px, 6px); } }
-@media (prefers-reduced-motion: reduce) {
-  .ribbon-sway-a, .ribbon-sway-b, .ribbon-sway-c { animation: none; }
-}
 
-/* Same draw-in, starting from the path's end (used where a path is stored end-first). */
-.ribbon-draw-rev {
-  stroke-dasharray: 1 1;
-  stroke-dashoffset: -1;
-  animation: ribbon-draw 1.6s cubic-bezier(0.65, 0, 0.35, 1) 0.15s forwards;
+/* Mobile hero: a soft wash of the ribbon colours drifting slowly in the background. */
+.glow-blob { animation: glow-drift 18s ease-in-out infinite alternate; will-change: transform; }
+.glow-blob-2 { animation-duration: 23s; animation-delay: -7s; }
+.glow-blob-3 { animation-duration: 29s; animation-delay: -13s; }
+@keyframes glow-drift {
+  0%   { transform: translate3d(0, 0, 0) scale(1); }
+  50%  { transform: translate3d(-18%, 10%, 0) scale(1.15); }
+  100% { transform: translate3d(12%, -6%, 0) scale(0.95); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .ribbon-draw-rev { animation: none; stroke-dashoffset: 0; }
+  .glow-blob { animation: none; }
 }
