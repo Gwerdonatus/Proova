@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play, VolumeX } from "lucide-react";
 import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
+import TraceStory from "@/components/tour/TraceStory";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -201,119 +202,6 @@ function Film() {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-// The trace: five moments on one line
-// ─────────────────────────────────────────────────────────────────────────────
-
-function Mini({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="flex h-[72px] w-full lg:h-[92px] items-center justify-center rounded-[14px] bg-white ring-1 ring-black/[0.06]">
-      {children}
-    </div>
-  );
-}
-
-const TRACE = [
-  {
-    k: "Ad",
-    t: "You make a link",
-    d: "One Proova link for each ad, post or creator you pay.",
-    art: (
-      <div className="text-[12px] text-[#111]" style={{ fontFamily: MONO }}>
-        proova.app/t/<span className="text-[#8a8a8e]">summer</span>
-      </div>
-    ),
-  },
-  {
-    k: "Tap",
-    t: "Every tap gets a code",
-    d: "Each person who taps gets their own short code.",
-    art: (
-      <div className="flex gap-1.5" style={{ fontFamily: MONO }}>
-        <span className="rounded-md bg-[#111] px-2 py-1 text-[11.5px] text-white">KHK82</span>
-        <span className="rounded-md px-2 py-1 text-[11.5px] text-[#b0b0b5] ring-1 ring-black/[0.08]">7DWAI</span>
-      </div>
-    ),
-  },
-  {
-    k: "Message",
-    t: "It rides along in the chat",
-    d: "On WhatsApp, the code is already in their first message.",
-    art: (
-      <div className="rounded-2xl rounded-br-md bg-[#f2f2f4] px-3 py-1.5 text-[12px] text-[#111]">
-        Hi, I’m interested, ref <span style={{ fontFamily: MONO }}>KHK82</span>
-      </div>
-    ),
-  },
-  {
-    k: "Payment",
-    t: "They pay with the code",
-    d: "In the transfer note. Paystack card payments trace on their own.",
-    art: (
-      <div className="text-center">
-        <div className="text-[18px] font-medium tracking-[-0.02em] text-[#111]">₦45,000</div>
-        <div className="mt-0.5 text-[10.5px] text-[#8a8a8e]" style={{ fontFamily: MONO }}>NOTE · KHK82</div>
-      </div>
-    ),
-  },
-  {
-    k: "Statement",
-    t: "Your statement closes the loop",
-    d: "Upload it. Each code is matched to the ad that brought it.",
-    art: (
-      <div className="flex items-center gap-2 text-[12px] text-[#111]">
-        <span className="h-2 w-2 rounded-full bg-emerald-500" />
-        <span style={{ fontFamily: MONO }}>TikTok / Tolu</span>
-      </div>
-    ),
-  },
-];
-
-function Trace() {
-  const [ref, inView] = useInView<HTMLDivElement>(0.25);
-  return (
-    <div ref={ref} className="relative">
-      {/* Desktop: horizontal thread */}
-      <div className="pointer-events-none absolute left-[10%] right-[10%] top-[5px] hidden h-px bg-black/[0.08] lg:block">
-        <div
-          className="h-px origin-left bg-[#111] transition-transform duration-[1300ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
-          style={{ transform: `scaleX(${inView ? 1 : 0})` }}
-        />
-      </div>
-      {/* Mobile: vertical thread */}
-      <div className="pointer-events-none absolute bottom-6 left-[5px] top-[5px] w-px bg-black/[0.08] lg:hidden">
-        <div
-          className="w-px origin-top bg-[#111] transition-transform duration-[1300ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
-          style={{ height: "100%", transform: `scaleY(${inView ? 1 : 0})` }}
-        />
-      </div>
-
-      <ol className="grid gap-10 lg:grid-cols-5 lg:gap-6">
-        {TRACE.map((s, k) => (
-          <li key={s.k} className="relative pl-8 lg:pl-0 lg:text-center">
-            <span
-              className={cx(
-                "absolute left-0 top-0 h-[11px] w-[11px] rounded-full border border-[#111] bg-white transition-colors duration-500 lg:left-1/2 lg:-translate-x-1/2",
-                inView && "bg-[#111]"
-              )}
-              style={{ transitionDelay: `${120 + k * 200}ms` }}
-            />
-            <Label className="lg:mt-7">0{k + 1} — {s.k}</Label>
-            <div
-              className={cx("mt-4 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none", inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")}
-              style={{ transitionDelay: `${120 + k * 200}ms` }}
-            >
-              <Mini>{s.art}</Mini>
-              <div className="mt-5 text-[15px] font-medium tracking-[-0.01em] text-[#111]">{s.t}</div>
-              <p className="mt-1.5 text-[13.5px] leading-[1.55] text-[#6e6e73] lg:mx-auto lg:max-w-[220px]">{s.d}</p>
-            </div>
-          </li>
-        ))}
-      </ol>
-    </div>
-  );
-}
-
-// ─────────────────────────────────────────────────────────────────────────────
 // The real app: dashboard on a laptop-sized window and on a phone
 // ─────────────────────────────────────────────────────────────────────────────
 
@@ -479,9 +367,12 @@ export default function TourPage() {
             <h2 className="mt-5 text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[44px]">
               One line, from the ad <Em>to the money.</Em>
             </h2>
+            <p className="mx-auto mt-5 max-w-[520px] text-[16px] leading-[1.6] text-[#6e6e73]">
+              Follow one ₦45,000 sale, from the tap on a creator’s post to the line on your bank statement.
+            </p>
           </Reveal>
-          <div className="mt-16 sm:mt-20">
-            <Trace />
+          <div className="mt-14 sm:mt-16">
+            <TraceStory />
           </div>
         </div>
       </section>
