@@ -3,7 +3,6 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
 
 /*
  * Tour page. Leads with the explainer video, then restates it in the video's own
@@ -14,7 +13,8 @@ import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
 const VIDEO_SRC = "/tour/proova-explainer.mp4";
 const VIDEO_POSTER = "/tour/proova-explainer-poster.jpg";
 
-const RIBBON = "linear-gradient(90deg,#FF2D2D 0%,#FFB000 30%,#2F7BFF 65%,#8A2BFF 100%)";
+const APPLE_FONT =
+  '-apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", var(--font-inter), Inter, Helvetica, Arial, sans-serif';
 
 function cx(...c: Array<string | false | null | undefined>) {
   return c.filter(Boolean).join(" ");
@@ -22,17 +22,12 @@ function cx(...c: Array<string | false | null | undefined>) {
 
 /** A word underlined with the ribbon gradient, like the video. */
 function U({ children }: { children: React.ReactNode }) {
-  return (
-    <span className="relative whitespace-nowrap">
-      {children}
-      <span aria-hidden className="absolute -bottom-[0.06em] left-0 h-[0.09em] w-full rounded-full" style={{ background: RIBBON }} />
-    </span>
-  );
+  return <>{children}</>;
 }
 
 function Display({ as: Tag = "h2", className, children }: { as?: "h1" | "h2" | "h3"; className?: string; children: React.ReactNode }) {
   return (
-    <Tag className={cx("font-[family-name:var(--font-display)] font-semibold tracking-[-0.025em] text-[#1d1d1f]", className)}>
+    <Tag className={cx("font-semibold tracking-[-0.015em] text-[#1d1d1f]", className)}>
       {children}
     </Tag>
   );
@@ -134,10 +129,10 @@ function ArtLink() {
         <div className="text-[11px] font-medium uppercase tracking-wider text-[#86868b]">New tracking link</div>
         <div className="mt-3 flex flex-wrap gap-1.5">
           {[
-            ["Instagram", "#E1306C", true],
-            ["TikTok", "#111", false],
-            ["Facebook", "#1877F2", false],
-            ["WhatsApp", "#25D366", false],
+            ["Instagram", "#86868b", true],
+            ["TikTok", "#86868b", false],
+            ["Facebook", "#86868b", false],
+            ["WhatsApp", "#86868b", false],
           ].map(([n, c, on]) => (
             <span key={n as string} className={cx("inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[12px] font-medium", on ? "bg-[#1d1d1f] text-white" : "bg-[#f5f5f7] text-[#1d1d1f]")}>
               <Dot c={c as string} />
@@ -157,19 +152,19 @@ function ArtCode() {
     <div className="relative mx-auto w-full max-w-[340px]">
       <div className="mb-4 flex justify-center gap-2">
         {["KHK82", "7DWAI", "TSR8X"].map((c, k) => (
-          <span key={c} className={cx("rounded-lg px-2.5 py-1 font-mono text-[12px] font-semibold", k === 0 ? "bg-emerald-500 text-white shadow-lg shadow-emerald-500/30" : "bg-white text-[#86868b] ring-1 ring-black/5")}>
+          <span key={c} className={cx("rounded-lg px-2.5 py-1 font-mono text-[12px] font-semibold", k === 0 ? "bg-[#1d1d1f] text-white" : "bg-white text-[#86868b] ring-1 ring-black/5")}>
             {c}
           </span>
         ))}
       </div>
       <Card className="p-4">
         <div className="flex items-center gap-2 border-b border-black/5 pb-3">
-          <span className="grid h-7 w-7 place-items-center rounded-full bg-gradient-to-br from-orange-400 to-fuchsia-500 text-[11px] font-bold text-white">Y</span>
+          <span className="grid h-7 w-7 place-items-center rounded-full bg-[#e8e8ed] text-[11px] font-semibold text-[#1d1d1f]">Y</span>
           <div className="text-[13px] font-semibold text-[#1d1d1f]">Your Store</div>
         </div>
         <div className="mt-4 flex justify-end">
-          <div className="rounded-2xl rounded-br-md bg-emerald-50 px-3.5 py-2 text-[14px] text-[#1d1d1f]">
-            Hi, I’m interested, ref <span className="rounded bg-emerald-500 px-1.5 py-0.5 font-mono text-[12px] font-bold text-white">KHK82</span>
+          <div className="rounded-2xl rounded-br-md bg-[#f5f5f7] px-3.5 py-2 text-[14px] text-[#1d1d1f]">
+            Hi, I’m interested, ref <span className="rounded bg-[#1d1d1f] px-1.5 py-0.5 font-mono text-[12px] font-bold text-white">KHK82</span>
           </div>
         </div>
       </Card>
@@ -182,13 +177,13 @@ function ArtPay() {
     <div className="relative mx-auto w-full max-w-[340px]">
       <Card className="p-5">
         <div className="text-[11px] font-medium uppercase tracking-wider text-[#86868b]">Bank transfer</div>
-        <div className="mt-3 font-[family-name:var(--font-display)] text-[32px] font-semibold tracking-tight text-[#1d1d1f]">₦45,000</div>
-        <div className="mt-3 flex items-center justify-between rounded-xl bg-emerald-50 px-3 py-2.5 ring-1 ring-emerald-200">
-          <span className="text-[12px] text-emerald-800">Note</span>
-          <span className="font-mono text-[13px] font-bold text-emerald-800">KHK82</span>
+        <div className="mt-3 text-[32px] font-semibold tracking-tight text-[#1d1d1f]">₦45,000</div>
+        <div className="mt-3 flex items-center justify-between rounded-xl bg-[#f5f5f7] px-3 py-2.5">
+          <span className="text-[12px] text-[#6e6e73]">Note</span>
+          <span className="font-mono text-[13px] font-semibold text-[#1d1d1f]">KHK82</span>
         </div>
-        <div className="mt-4 flex items-center gap-2 text-[13px] font-medium text-emerald-700">
-          <span className="grid h-5 w-5 place-items-center rounded-full bg-emerald-500 text-[11px] text-white">✓</span>
+        <div className="mt-4 flex items-center gap-2 text-[13px] font-medium text-[#1d1d1f]">
+          <span className="grid h-5 w-5 place-items-center rounded-full bg-[#1d1d1f] text-[11px] text-white">✓</span>
           Transfer successful
         </div>
       </Card>
@@ -214,7 +209,7 @@ function ArtStatement() {
             <div key={c} className="flex items-center justify-between gap-2 rounded-xl bg-[#f5f5f7] px-3 py-2">
               <div className="min-w-0">
                 <div className="truncate text-[12.5px] text-[#1d1d1f]">{n}</div>
-                <div className="text-[11px] font-medium text-emerald-700">→ {s}</div>
+                <div className="text-[11px] text-[#6e6e73]">→ {s}</div>
               </div>
               <span className="font-mono text-[11px] font-semibold text-[#86868b]">{c}</span>
             </div>
@@ -227,9 +222,9 @@ function ArtStatement() {
 
 function ArtDashboard() {
   const platforms = [
-    ["Instagram", 720, "#E1306C"],
-    ["TikTok", 410, "#111111"],
-    ["Facebook", 110, "#1877F2"],
+    ["Instagram", 720, "#86868b"],
+    ["TikTok", 410, "#86868b"],
+    ["Facebook", 110, "#86868b"],
   ] as const;
   const max = 720;
   return (
@@ -244,7 +239,7 @@ function ArtDashboard() {
                 <span className="font-semibold tabular-nums text-[#1d1d1f]">₦{v},000</span>
               </div>
               <div className="mt-1.5 h-2 rounded-full bg-[#f0f0f2]">
-                <div className="h-2 rounded-full" style={{ width: `${(v / max) * 100}%`, background: RIBBON }} />
+                <div className="h-2 rounded-full" style={{ width: `${(v / max) * 100}%`, background: "#1d1d1f" }} />
               </div>
             </div>
           ))}
@@ -252,12 +247,12 @@ function ArtDashboard() {
       </Card>
       <div className="grid gap-4">
         {[
-          ["Ada", "#8A2BFF", "48,200 views", "3 sales"],
-          ["Tolu", "#FF2D2D", "9,400 views", "27 sales"],
+          ["Ada", "#e8e8ed", "48,200 views", "3 sales"],
+          ["Tolu", "#e8e8ed", "9,400 views", "27 sales"],
         ].map(([n, c, v, s]) => (
           <Card key={n} className="p-5">
             <div className="flex items-center gap-3">
-              <span className="grid h-9 w-9 place-items-center rounded-full text-[13px] font-bold text-white" style={{ background: c }}>{n[0]}</span>
+              <span className="grid h-9 w-9 place-items-center rounded-full text-[13px] font-semibold text-[#1d1d1f]" style={{ background: c }}>{n[0]}</span>
               <div>
                 <div className="text-[14px] font-semibold text-[#1d1d1f]">{n}</div>
                 <div className="text-[12px] text-[#86868b]">Creator</div>
@@ -265,7 +260,7 @@ function ArtDashboard() {
             </div>
             <div className="mt-3 flex justify-between text-[13px]">
               <span className="text-[#86868b]">{v}</span>
-              <span className="font-semibold text-emerald-700">{s}</span>
+              <span className="font-semibold text-[#1d1d1f]">{s}</span>
             </div>
           </Card>
         ))}
@@ -311,7 +306,7 @@ const FAQS = [
 
 export default function TourPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] antialiased">
+    <main className="min-h-screen overflow-x-hidden bg-[#f5f5f7] text-[#1d1d1f] antialiased" style={{ fontFamily: APPLE_FONT }}>
       {/* Nav */}
       <header className="sticky top-0 z-40 border-b border-black/[0.06] bg-[#f5f5f7]/80 backdrop-blur-xl backdrop-saturate-150">
         <div className="mx-auto flex h-12 max-w-[1080px] items-center justify-between px-5">
@@ -326,7 +321,7 @@ export default function TourPage() {
             <a href="#faq" className="hover:text-[#1d1d1f]">FAQ</a>
             <Link href="/pricing" className="hover:text-[#1d1d1f]">Pricing</Link>
           </nav>
-          <Link href="/waitlist" className="rounded-full bg-[#1d1d1f] px-3.5 py-1.5 text-[12.5px] font-medium text-white transition hover:bg-black">
+          <Link href="/waitlist" className="rounded-full bg-[#0071e3] px-3.5 py-1.5 text-[12.5px] font-medium text-white transition hover:bg-[#0077ed]">
             Join waitlist
           </Link>
         </div>
@@ -335,7 +330,7 @@ export default function TourPage() {
       {/* Hero */}
       <section className="px-5 pb-20 pt-16 sm:pt-24">
         <Reveal className="mx-auto max-w-[860px] text-center">
-          <div className="text-[17px] font-semibold sm:text-[21px]" style={{ background: RIBBON, WebkitBackgroundClip: "text", color: "transparent" }}>
+          <div className="text-[17px] font-semibold sm:text-[21px]" style={{ color: "#6e6e73" }}>
             How Proova works
           </div>
           <Display as="h1" className="mt-3 text-[44px] leading-[1.04] sm:text-[72px]">
@@ -436,8 +431,7 @@ export default function TourPage() {
             {BUCKETS.map((b, k) => (
               <Reveal key={b.t} delay={k * 80}>
                 <div className="h-full rounded-[22px] bg-[#f5f5f7] p-7">
-                  <span className="block h-1.5 w-10 rounded-full" style={{ background: b.c }} />
-                  <div className="mt-5 text-[19px] font-semibold tracking-tight">{b.t}</div>
+                  <div className=" text-[19px] font-semibold tracking-tight">{b.t}</div>
                   <p className="mt-2 text-[15px] leading-[1.5] text-[#6e6e73]">{b.d}</p>
                 </div>
               </Reveal>
@@ -456,7 +450,7 @@ export default function TourPage() {
           <div className="mx-auto mt-14 grid max-w-[900px] gap-x-12 gap-y-10 sm:grid-cols-2">
             {NEEDS.map(([t, d], k) => (
               <Reveal key={t} delay={(k % 2) * 100} className="flex gap-4">
-                <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold text-white" style={{ background: RIBBON }}>{k + 1}</span>
+                <span className="mt-1 grid h-7 w-7 shrink-0 place-items-center rounded-full text-[12px] font-semibold text-white" style={{ background: "#1d1d1f" }}>{k + 1}</span>
                 <div>
                   <div className="text-[19px] font-semibold tracking-tight">{t}</div>
                   <p className="mt-1 text-[16px] leading-[1.5] text-[#6e6e73]">{d}</p>
@@ -488,9 +482,7 @@ export default function TourPage() {
       </section>
 
       {/* CTA */}
-      <section className="relative overflow-hidden px-5 py-28 sm:py-40">
-        <AuthRibbonBg />
-        <div aria-hidden className="pointer-events-none absolute inset-0 z-[1] bg-[radial-gradient(closest-side,#f5f5f7_55%,rgba(245,245,247,0.85)_75%,transparent)] [background-position:center] [background-repeat:no-repeat] [background-size:min(900px,140vw)_min(560px,120vw)]" />
+      <section className="relative overflow-hidden bg-white px-5 py-28 sm:py-40">
         <Reveal className="relative z-10 mx-auto max-w-[760px] text-center">
           <div className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-white shadow-[0_10px_40px_rgba(0,0,0,0.12)]">
             <Image src="/proova.png" alt="Proova" width={36} height={36} className="h-9 w-9 object-contain" />
@@ -498,11 +490,26 @@ export default function TourPage() {
           <Display className="mt-8 text-[44px] leading-[1.04] sm:text-[64px]">No more <U>guessing.</U></Display>
           <p className="mx-auto mt-5 max-w-[520px] text-[19px] text-[#6e6e73]">We’re onboarding sellers in small groups and helping each one trace their first sale.</p>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
-            <Link href="/waitlist" className="rounded-full bg-[#1d1d1f] px-7 py-3 text-[17px] font-medium text-white transition hover:bg-black">Join the waitlist</Link>
-            <Link href="/pricing" className="text-[17px] font-medium text-[#1d1d1f] hover:underline">See pricing ›</Link>
+            <Link href="/waitlist" className="rounded-full bg-[#0071e3] px-7 py-3 text-[17px] font-medium text-white transition hover:bg-[#0077ed]">Join the waitlist</Link>
+            <Link href="/pricing" className="text-[17px] text-[#0066cc] hover:underline">See pricing ›</Link>
           </div>
         </Reveal>
       </section>
+
+      {/* Footer */}
+      <footer className="border-t border-black/10 bg-[#f5f5f7] px-5 py-8 text-[12px] text-[#6e6e73]">
+        <div className="mx-auto flex max-w-[1080px] flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+          <div>© {new Date().getFullYear()} Proova. All rights reserved.</div>
+          <nav className="flex flex-wrap gap-x-5 gap-y-2">
+            <Link href="/" className="hover:text-[#1d1d1f]">Home</Link>
+            <Link href="/pricing" className="hover:text-[#1d1d1f]">Pricing</Link>
+            <Link href="/waitlist" className="hover:text-[#1d1d1f]">Waitlist</Link>
+            <Link href="/trust#privacy-policy" className="hover:text-[#1d1d1f]">Privacy</Link>
+            <Link href="/trust#terms" className="hover:text-[#1d1d1f]">Terms</Link>
+            <a href="mailto:hello@proova.app" className="hover:text-[#1d1d1f]">hello@proova.app</a>
+          </nav>
+        </div>
+      </footer>
     </main>
   );
 }
