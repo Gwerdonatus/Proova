@@ -11,7 +11,8 @@ import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
  * money in your account. Monochrome, SF type, one italic serif accent, mono labels.
  */
 
-const VIDEO_SRC = "/tour/proova-explainer.mp4";
+const VIDEO_SRC = "/tour/proova-explainer.mp4"; // full film with sound, fetched only on "Play with sound"
+const PREVIEW_SRC = "/tour/proova-preview.mp4"; // 14s silent loop, ~300 KB
 const VIDEO_POSTER = "/tour/proova-explainer-poster.jpg";
 
 const SANS =
@@ -42,12 +43,13 @@ function useInView<T extends Element>(threshold = 0.2) {
     const el = ref.current;
     if (!el) return;
     if (typeof IntersectionObserver === "undefined") return setInView(true);
+    // Start a little before the element scrolls into view, so it is already there when you arrive.
     const io = new IntersectionObserver(([e]) => {
       if (e.isIntersecting) {
         setInView(true);
         io.disconnect();
       }
-    }, { threshold });
+    }, { threshold, rootMargin: "0px 0px 15% 0px" });
     io.observe(el);
     return () => io.disconnect();
   }, [threshold]);
@@ -55,18 +57,64 @@ function useInView<T extends Element>(threshold = 0.2) {
 }
 
 function Reveal({ children, className, delay = 0 }: { children: React.ReactNode; className?: string; delay?: number }) {
-  const [ref, inView] = useInView<HTMLDivElement>(0.15);
+  const [ref, inView] = useInView<HTMLDivElement>(0);
   return (
     <div
       ref={ref}
       style={{ transitionDelay: `${delay}ms` }}
       className={cx(
-        "transition-[opacity,transform] duration-[1100ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
-        inView ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100",
+        "transition-[opacity,transform] duration-[650ms] ease-[cubic-bezier(.16,1,.3,1)] motion-reduce:transition-none",
+        inView ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0 motion-reduce:translate-y-0 motion-reduce:opacity-100",
         className
       )}
     >
       {children}
+    </div>
+  );
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Desktop ribbon: two strands, no live blur. It draws in once, then drifts on the GPU.
+// ─────────────────────────────────────────────────────────────────────────────
+
+const MAIN_PATH = "M -140 925 C 240 900 520 830 760 715 S 1180 400 1580 250";
+const FAINT_PATH = "M -140 870 C 300 885 640 850 920 755 S 1320 520 1580 430";
+
+function LightRibbon() {
+  return (
+    <div className="tour-ribbon absolute inset-0">
+      <svg className="h-full w-full" viewBox="0 0 1440 1000" preserveAspectRatio="xMidYMid slice" aria-hidden>
+        <defs>
+          <linearGradient id="tour-rb-main" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#FF3B30" stopOpacity="0" />
+            <stop offset="0.12" stopColor="#FF3B30" stopOpacity="0.85" />
+            <stop offset="0.3" stopColor="#FFB000" />
+            <stop offset="0.66" stopColor="#2F7BFF" />
+            <stop offset="1" stopColor="#8A2BFF" />
+          </linearGradient>
+          <linearGradient id="tour-rb-faint" x1="0" y1="1" x2="1" y2="0">
+            <stop offset="0" stopColor="#8A2BFF" stopOpacity="0" />
+            <stop offset="0.45" stopColor="#8A2BFF" stopOpacity="0.5" />
+            <stop offset="1" stopColor="#2F7BFF" stopOpacity="0.55" />
+          </linearGradient>
+        </defs>
+        <path className="tour-ribbon-draw" d={FAINT_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-faint)" strokeWidth="16" strokeLinecap="round" />
+        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="url(#tour-rb-main)" strokeWidth="42" strokeLinecap="round" />
+        <path className="tour-ribbon-draw" d={MAIN_PATH} pathLength={1} fill="none" stroke="#fff" strokeWidth="4" strokeLinecap="round" opacity="0.35" transform="translate(0 -9)" />
+      </svg>
+      <style>{`
+        .tour-ribbon { will-change: transform; animation: tourRibbonDrift 16s ease-in-out infinite; }
+        .tour-ribbon-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: tourRibbonDraw 1.6s cubic-bezier(.65,0,.35,1) .15s forwards; }
+        @keyframes tourRibbonDraw { to { stroke-dashoffset: 0; } }
+        @keyframes tourRibbonDrift {
+          0%, 100% { transform: translate3d(0, 0, 0); }
+          50% { transform: translate3d(-1.2%, 1.4%, 0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+          .tour-ribbon { animation: none; }
+          .tour-ribbon-draw { animation: none; stroke-dashoffset: 0; }
+        }
+      `}</style>
     </div>
   );
 }
@@ -94,8 +142,8 @@ function Film() {
     if (!v) return;
     setMode("full");
     v.loop = false;
-    v.currentTime = 0;
     v.muted = false;
+    v.src = VIDEO_SRC; // starts the full film from the beginning
     void v.play().catch(() => {});
   };
 
@@ -105,7 +153,7 @@ function Film() {
         <video
           ref={ref}
           className="block aspect-video w-full"
-          src={VIDEO_SRC}
+          src={PREVIEW_SRC}
           poster={VIDEO_POSTER}
           preload="auto"
           muted
@@ -227,14 +275,14 @@ function Trace() {
       {/* Desktop: horizontal thread */}
       <div className="pointer-events-none absolute left-[10%] right-[10%] top-[5px] hidden h-px bg-black/[0.08] lg:block">
         <div
-          className="h-px origin-left bg-[#111] transition-transform duration-[2200ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
+          className="h-px origin-left bg-[#111] transition-transform duration-[1300ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
           style={{ transform: `scaleX(${inView ? 1 : 0})` }}
         />
       </div>
       {/* Mobile: vertical thread */}
       <div className="pointer-events-none absolute bottom-6 left-[5px] top-[5px] w-px bg-black/[0.08] lg:hidden">
         <div
-          className="w-px origin-top bg-[#111] transition-transform duration-[2200ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
+          className="w-px origin-top bg-[#111] transition-transform duration-[1300ms] ease-[cubic-bezier(.65,0,.35,1)] motion-reduce:transition-none"
           style={{ height: "100%", transform: `scaleY(${inView ? 1 : 0})` }}
         />
       </div>
@@ -247,12 +295,12 @@ function Trace() {
                 "absolute left-0 top-0 h-[11px] w-[11px] rounded-full border border-[#111] bg-white transition-colors duration-500 lg:left-1/2 lg:-translate-x-1/2",
                 inView && "bg-[#111]"
               )}
-              style={{ transitionDelay: `${300 + k * 420}ms` }}
+              style={{ transitionDelay: `${120 + k * 200}ms` }}
             />
             <Label className="lg:mt-7">0{k + 1} — {s.k}</Label>
             <div
               className={cx("mt-4 transition-[opacity,transform] duration-700 ease-out motion-reduce:transition-none", inView ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0")}
-              style={{ transitionDelay: `${300 + k * 420}ms` }}
+              style={{ transitionDelay: `${120 + k * 200}ms` }}
             >
               <Mini>{s.art}</Mini>
               <div className="mt-5 text-[15px] font-medium tracking-[-0.01em] text-[#111]">{s.t}</div>
@@ -327,8 +375,8 @@ function MonthBar() {
         {SPLIT.map((s, k) => (
           <div
             key={s.t}
-            className="h-full origin-left transition-transform duration-[1200ms] ease-[cubic-bezier(.16,1,.3,1)] first:rounded-l-[12px] last:rounded-r-[12px]"
-            style={{ width: `${s.w}%`, background: s.c, transform: `scaleX(${inView ? 1 : 0})`, transitionDelay: `${k * 180}ms` }}
+            className="h-full origin-left transition-transform duration-[800ms] ease-[cubic-bezier(.16,1,.3,1)] first:rounded-l-[12px] last:rounded-r-[12px]"
+            style={{ width: `${s.w}%`, background: s.c, transform: `scaleX(${inView ? 1 : 0})`, transitionDelay: `${k * 120}ms` }}
           />
         ))}
       </div>
@@ -386,8 +434,8 @@ export default function TourPage() {
       </header>
 
       {/* Desktop: the ribbon flows out of the hero and fades into the next section */}
-      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[max(1060px,calc(100vh+260px))] lg:block [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_100%)]">
-        <AuthRibbonBg />
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[max(960px,calc(100vh+140px))] overflow-hidden lg:block">
+        <LightRibbon />
       </div>
 
       {/* Hero */}
@@ -396,7 +444,7 @@ export default function TourPage() {
         <div aria-hidden className="absolute inset-0 -z-10 opacity-50 sm:opacity-100 lg:hidden">
           <AuthRibbonBg />
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)] lg:[background-position:6%_52%] lg:[background-size:1000px_820px]" />
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)] lg:hidden" />
         <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent lg:hidden" />
         <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:flex lg:min-h-[max(760px,calc(100vh-56px))] lg:items-center lg:py-24">
         <div className="grid w-full items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
