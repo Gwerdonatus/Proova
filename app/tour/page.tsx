@@ -362,7 +362,7 @@ const FAQS = [
 
 export default function TourPage() {
   return (
-    <main className="min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
+    <main className="relative min-h-screen overflow-x-hidden bg-[#fbfbfa] text-[#111] antialiased" style={{ fontFamily: SANS }}>
       {/* Top bar */}
       <header className="sticky top-0 z-40 bg-[#fbfbfa]/80 backdrop-blur-xl">
         <div className="mx-auto flex h-14 max-w-[1200px] items-center justify-between px-5 sm:px-8">
@@ -382,16 +382,21 @@ export default function TourPage() {
         </div>
       </header>
 
+      {/* Desktop: the ribbon flows out of the hero and fades into the next section */}
+      <div aria-hidden className="pointer-events-none absolute inset-x-0 top-0 z-0 hidden h-[max(1060px,calc(100vh+260px))] lg:block [mask-image:linear-gradient(to_bottom,black_0%,black_68%,transparent_100%)]">
+        <AuthRibbonBg />
+      </div>
+
       {/* Hero */}
       <section className="relative isolate overflow-hidden">
         {/* The ribbon from the film, flowing behind the hero */}
-        <div aria-hidden className="absolute inset-0 -z-10 opacity-50 sm:opacity-100">
+        <div aria-hidden className="absolute inset-0 -z-10 opacity-50 sm:opacity-100 lg:hidden">
           <AuthRibbonBg />
         </div>
-        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)]" />
-        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent" />
-        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
-        <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)] lg:[background-position:6%_52%] lg:[background-size:1000px_820px]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent lg:hidden" />
+        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20 lg:flex lg:min-h-[max(760px,calc(100vh-56px))] lg:items-center lg:py-24">
+        <div className="grid w-full items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal>
             <Label>How Proova works</Label>
             <h1 className="mt-6 text-[44px] font-medium leading-[1.02] tracking-[-0.035em] sm:text-[60px]">
@@ -417,7 +422,7 @@ export default function TourPage() {
 
       {/* The trace */}
       <section id="trace" className="scroll-mt-14 border-t border-black/[0.06] bg-[#f4f4f2]">
-        <div className="mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
+        <div className="relative z-10 mx-auto max-w-[1200px] px-5 py-24 sm:px-8 sm:py-32">
           <Reveal className="mx-auto max-w-[760px] text-center">
             <Label>The trace</Label>
             <h2 className="mt-5 text-[34px] font-medium leading-[1.08] tracking-[-0.03em] sm:text-[44px]">

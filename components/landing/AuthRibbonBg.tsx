@@ -1,6 +1,8 @@
 import * as React from "react";
 
 export default function AuthRibbonBg() {
+  // Unique ids so several ribbons can share a page without borrowing each other's gradients.
+  const uid = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
   return (
     <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
       {/* Soft ambient base */}
@@ -13,7 +15,7 @@ export default function AuthRibbonBg() {
         aria-hidden="true"
       >
         <defs>
-          <filter id="glowTight" x="-40%" y="-40%" width="180%" height="180%">
+          <filter id={`${uid}glowTight`} x="-40%" y="-40%" width="180%" height="180%">
             <feGaussianBlur stdDeviation="8" result="blur" />
             <feMerge>
               <feMergeNode in="blur" />
@@ -21,20 +23,20 @@ export default function AuthRibbonBg() {
             </feMerge>
           </filter>
 
-          <linearGradient id="brightA" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id={`${uid}brightA`} x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stopColor="#FF2D2D" />
             <stop offset="28%" stopColor="#FFB000" />
             <stop offset="62%" stopColor="#2F7BFF" />
             <stop offset="100%" stopColor="#8A2BFF" />
           </linearGradient>
 
-          <linearGradient id="brightB" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id={`${uid}brightB`} x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stopColor="#2F7BFF" />
             <stop offset="55%" stopColor="#8A2BFF" />
             <stop offset="100%" stopColor="#FFB000" />
           </linearGradient>
 
-          <linearGradient id="fadedC" x1="0" y1="1" x2="1" y2="0">
+          <linearGradient id={`${uid}fadedC`} x1="0" y1="1" x2="1" y2="0">
             <stop offset="0%" stopColor="#FF2D2D" stopOpacity="0.45" />
             <stop offset="40%" stopColor="#FFB000" stopOpacity="0.40" />
             <stop offset="70%" stopColor="#2F7BFF" stopOpacity="0.42" />
@@ -45,10 +47,10 @@ export default function AuthRibbonBg() {
         {/* Ribbon A */}
         <path
           fill="none"
-          stroke="url(#brightA)"
+          stroke={`url(#${uid}brightA)`}
           strokeWidth="56"
           strokeLinecap="round"
-          filter="url(#glowTight)"
+          filter={`url(#${uid}glowTight)`}
           opacity="0.95"
         >
           <animate
@@ -86,10 +88,10 @@ export default function AuthRibbonBg() {
         {/* Ribbon B */}
         <path
           fill="none"
-          stroke="url(#brightB)"
+          stroke={`url(#${uid}brightB)`}
           strokeWidth="46"
           strokeLinecap="round"
-          filter="url(#glowTight)"
+          filter={`url(#${uid}glowTight)`}
           opacity="0.92"
         >
           <animate
@@ -127,10 +129,10 @@ export default function AuthRibbonBg() {
         {/* Ribbon C */}
         <path
           fill="none"
-          stroke="url(#fadedC)"
+          stroke={`url(#${uid}fadedC)`}
           strokeWidth="28"
           strokeLinecap="round"
-          filter="url(#glowTight)"
+          filter={`url(#${uid}glowTight)`}
           opacity="0.35"
         >
           <animate
