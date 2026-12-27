@@ -27,13 +27,13 @@ const STEPS = [
     who: "Customer’s phone",
   },
   {
-    t: "The code is in the chat",
-    d: "WhatsApp opens with “ref KHK82” already typed. They just press send.",
+    t: "You chat and send your account",
+    d: "WhatsApp opens with “ref KHK82” already typed. You chat as usual, then send your account with the same code.",
     who: "Customer’s phone",
   },
   {
     t: "They pay with the code",
-    d: "Your payment request asks them to put KHK82 in the transfer note.",
+    d: "They copy KHK82 into the transfer note and send the money.",
     who: "Customer’s phone",
   },
   {
@@ -44,9 +44,9 @@ const STEPS = [
 ];
 
 /** The code, highlighted. data-node marks where the line passes through. */
-function Node({ children, className }: { children: React.ReactNode; className?: string }) {
+function Node({ children, className, pass = true }: { children: React.ReactNode; className?: string; pass?: boolean }) {
   return (
-    <span data-node className={cx("relative inline-block rounded-[5px] bg-[#111] px-1.5 py-[1px] text-white shadow-[0_0_0_2px_#fff,0_0_0_4px_rgba(176,92,255,0.45)]", className)} style={{ fontFamily: MONO }}>
+    <span data-node={pass ? "" : undefined} className={cx("relative inline-block rounded-[5px] bg-[#111] px-1.5 py-[1px] text-white shadow-[0_0_0_2px_#fff,0_0_0_4px_rgba(176,92,255,0.45)]", className)} style={{ fontFamily: MONO }}>
       {children}
     </span>
   );
@@ -146,16 +146,50 @@ function ChatShell({ children }: { children: React.ReactNode }) {
   );
 }
 
+function Out({ children, time }: { children: React.ReactNode; time: string }) {
+  return (
+    <div data-avoid className="ml-auto w-fit max-w-[84%] rounded-lg rounded-tr-sm bg-[#d9fdd3] px-2.5 py-1.5 text-[11.5px] leading-[1.35] text-[#111] shadow-[0_1px_0.5px_rgba(0,0,0,0.1)]">
+      {children}
+      <span className="ml-2 inline-flex translate-y-[2px] items-center gap-0.5 text-[8.5px] text-[#667781]">
+        {time} <CheckCheck className="h-3 w-3 text-[#53bdeb]" />
+      </span>
+    </div>
+  );
+}
+
+function In({ children, time }: { children: React.ReactNode; time: string }) {
+  return (
+    <div data-avoid className="w-fit max-w-[86%] rounded-lg rounded-tl-sm bg-white px-2.5 py-1.5 text-[11.5px] leading-[1.35] text-[#111] shadow-[0_1px_0.5px_rgba(0,0,0,0.1)]">
+      {children}
+      <span className="ml-2 inline-block translate-y-[2px] text-[8.5px] text-[#667781]">{time}</span>
+    </div>
+  );
+}
+
 function ScreenChat() {
   return (
     <ChatShell>
-      <div className="pt-[150px]" />
-      <div data-avoid className="ml-auto w-fit max-w-[88%] rounded-lg rounded-tr-sm bg-[#d9fdd3] px-2.5 py-2 text-[12.5px] text-[#111] shadow-sm">
-        Hi, I’m interested, ref <Node>KHK82</Node>
-        <span className="ml-2 inline-flex translate-y-[2px] items-center gap-0.5 text-[9px] text-[#667781]">
-          9:41 <CheckCheck className="h-3 w-3 text-[#53bdeb]" />
-        </span>
-      </div>
+      <Out time="9:41">
+        Hi, I’m interested, ref <Node pass={false}>KHK82</Node>
+      </Out>
+      <Out time="9:41">In the Glow serum ✨</Out>
+      <In time="9:42">Hi! It’s ₦45,000. How many do you want?</In>
+      <Out time="9:42">Just one. Send your account</Out>
+      <In time="9:43">
+        <div>Please send ₦45,000 to:</div>
+        <div className="mt-1 grid grid-cols-[auto_1fr] gap-x-2 text-[#3b3b3f]">
+          <span className="text-[#8a8a8e]">Bank</span>
+          <span>Zenith Bank</span>
+          <span className="text-[#8a8a8e]">Name</span>
+          <span>Ada Beauty Ltd</span>
+          <span className="text-[#8a8a8e]">Account</span>
+          <span>0123456789</span>
+        </div>
+        <div className="mt-1.5 font-semibold">Add this reference to your transfer note:</div>
+        <div className="mt-1">
+          <Node>KHK82</Node>
+        </div>
+      </In>
       <div className="absolute inset-x-0 bottom-0 flex items-center gap-2 bg-[#f6f5f3] px-2.5 pb-6 pt-2">
         <div className="flex-1 rounded-full bg-white px-3.5 py-2 text-[12px] text-[#8a8a8e] ring-1 ring-black/[0.06]">Message</div>
         <div className="grid h-9 w-9 place-items-center rounded-full bg-[#25d366]">
