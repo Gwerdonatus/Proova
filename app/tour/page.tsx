@@ -3,7 +3,8 @@
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Play, VolumeX } from "lucide-react";
+import AuthRibbonBg from "@/components/landing/AuthRibbonBg";
 
 /*
  * Tour page. Built around one idea: the thread — a single line from an ad to the
@@ -76,11 +77,28 @@ function Reveal({ children, className, delay = 0 }: { children: React.ReactNode;
 
 function Film() {
   const ref = React.useRef<HTMLVideoElement>(null);
-  const [started, setStarted] = React.useState(false);
-  const play = () => {
-    setStarted(true);
-    void ref.current?.play();
+  // "preview" = silent loop on page load; "full" = the user chose to watch with sound.
+  const [mode, setMode] = React.useState<"preview" | "full">("preview");
+
+  React.useEffect(() => {
+    const v = ref.current;
+    if (!v) return;
+    v.muted = true;
+    // Respect reduced-motion: no autoplay, the poster stays.
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    void v.play().catch(() => {});
+  }, []);
+
+  const watchWithSound = () => {
+    const v = ref.current;
+    if (!v) return;
+    setMode("full");
+    v.loop = false;
+    v.currentTime = 0;
+    v.muted = false;
+    void v.play().catch(() => {});
   };
+
   return (
     <figure className="relative">
       <div className="relative overflow-hidden rounded-[20px] bg-[#f2f2f4] shadow-[0_1px_0_rgba(0,0,0,0.04),0_40px_80px_-30px_rgba(0,0,0,0.25)] ring-1 ring-black/[0.06]">
@@ -89,17 +107,25 @@ function Film() {
           className="block aspect-video w-full"
           src={VIDEO_SRC}
           poster={VIDEO_POSTER}
-          preload="metadata"
+          preload="auto"
+          muted
+          loop
+          autoPlay
           playsInline
-          controls={started}
-          onPlay={() => setStarted(true)}
+          controls={mode === "full"}
         >
           Your browser can’t play this video.
         </video>
-        {!started ? (
-          <button type="button" onClick={play} className="group absolute inset-0" aria-label="Play the Proova film, 1 minute 23 seconds">
-            <span className="absolute bottom-4 left-4 grid h-12 w-12 place-items-center rounded-full bg-white/90 shadow-lg ring-1 ring-black/5 backdrop-blur transition duration-500 group-hover:scale-110 sm:bottom-6 sm:left-6 sm:h-14 sm:w-14">
-              <Play className="ml-0.5 h-4 w-4 fill-[#111] text-[#111]" />
+        {mode === "preview" ? (
+          <button type="button" onClick={watchWithSound} className="group absolute inset-0" aria-label="Watch the Proova film from the start, with sound">
+            <span className="absolute bottom-4 left-4 inline-flex items-center gap-2.5 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-[13px] font-medium text-[#111] shadow-lg ring-1 ring-black/5 backdrop-blur transition duration-500 group-hover:scale-[1.04] sm:bottom-6 sm:left-6">
+              <span className="grid h-8 w-8 place-items-center rounded-full bg-[#111] sm:h-9 sm:w-9">
+                <Play className="ml-0.5 h-3.5 w-3.5 fill-white text-white" />
+              </span>
+              Play with sound
+            </span>
+            <span className="absolute right-4 top-4 inline-flex items-center gap-1.5 rounded-full bg-black/45 px-2.5 py-1 text-[11px] text-white backdrop-blur sm:right-6 sm:top-6" style={{ fontFamily: MONO }}>
+              <VolumeX className="h-3 w-3" /> MUTED PREVIEW
             </span>
           </button>
         ) : null}
@@ -357,7 +383,14 @@ export default function TourPage() {
       </header>
 
       {/* Hero */}
-      <section className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
+      <section className="relative isolate overflow-hidden">
+        {/* The ribbon from the film, flowing behind the hero */}
+        <div aria-hidden className="absolute inset-0 -z-10 opacity-50 sm:opacity-100">
+          <AuthRibbonBg />
+        </div>
+        <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(closest-side,rgba(251,251,250,0.96)_40%,rgba(251,251,250,0.6)_75%,transparent)] [background-position:12%_45%] [background-repeat:no-repeat] [background-size:min(860px,170vw)_min(620px,150vw)]" />
+        <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 -z-10 h-32 bg-gradient-to-t from-[#fbfbfa] to-transparent" />
+        <div className="mx-auto max-w-[1200px] px-5 pb-24 pt-14 sm:px-8 sm:pb-32 sm:pt-20">
         <div className="grid items-center gap-14 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] lg:gap-16">
           <Reveal>
             <Label>How Proova works</Label>
@@ -378,6 +411,7 @@ export default function TourPage() {
           <Reveal delay={150}>
             <Film />
           </Reveal>
+        </div>
         </div>
       </section>
 
